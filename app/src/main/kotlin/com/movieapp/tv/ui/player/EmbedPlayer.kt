@@ -66,6 +66,16 @@ private const val SKIP_AD_JS =
   "(function(){var b=document.querySelector('.jwplayer .jw-skip.jw-skippable');if(!b)return;" +
     "if(window.jwplayer&&jwplayer().skipAd){jwplayer().skipAd()}else{b.click()}})()"
 
+/**
+ * Once the D-pad moves, JW focuses its video layer (`.jw-media`, marked `jw-tab-focus`) and the
+ * browser draws its focus ring around the whole video. Only the player loses it: the page's own
+ * dialogs ("Tiếp tục xem?") mark the focused button with the same outline, and the viewer needs it.
+ */
+private const val HIDE_FOCUS_RING_JS =
+  "(function(){if(document.getElementById('app-no-focus-ring'))return;var s=document.createElement('style');" +
+    "s.id='app-no-focus-ring';s.textContent='.jwplayer:focus,.jwplayer .jw-media:focus{outline:none !important}';" +
+    "(document.head||document.documentElement).appendChild(s)})()"
+
 /** JW Player keeps its own state in step only when seeked through its API. */
 private fun seekJs(seconds: Double) =
   "(function(){var t=$seconds;if(window.jwplayer&&jwplayer().seek){jwplayer().seek(t)}else{var v=document.querySelector('video');if(v)v.currentTime=t}})()"
@@ -123,6 +133,9 @@ fun EmbedPlayer(
     var seekAttempts = 0
     while (true) {
       delay(VIDEO_POLL_MS)
+      // Re-added whenever it is missing, so it survives the page reloading or rewriting itself
+      // during its Cloudflare check.
+      webView.evaluateJavascript(HIDE_FOCUS_RING_JS, null)
       webView.evaluateJavascript(READ_VIDEO_JS) { result ->
         val video = parseEmbedVideoState(result) ?: return@evaluateJavascript
         if (video.durationSeconds <= 0) return@evaluateJavascript

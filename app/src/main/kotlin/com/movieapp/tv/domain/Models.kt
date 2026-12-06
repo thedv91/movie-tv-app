@@ -11,8 +11,7 @@ import kotlinx.serialization.Serializable
 enum class SourceId(val id: String, val label: String, val enabled: Boolean = true) {
   KKPHIM("kkphim", "KKPhim"),
   VSMOV("vsmov", "VSMov"),
-  // Off: NguonC publishes embed pages only, so none of its titles can play in the HLS player.
-  NGUONC("nguonc", "NguonC", enabled = false);
+  NGUONC("nguonc", "NguonC");
 
   companion object {
     fun fromId(id: String?): SourceId? = entries.firstOrNull { it.id == id && it.enabled }
@@ -31,7 +30,7 @@ data class Episode(
   val name: String,
   val slug: String,
   val filename: String,
-  /** Direct HLS playlist; empty when the source publishes an embed page only. */
+  /** Direct HLS playlist; empty when the source publishes an embed page only, which the player then opens in a WebView. */
   val streamUrl: String,
   val embedUrl: String,
 )

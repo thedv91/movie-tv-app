@@ -26,7 +26,7 @@ private val NON_SLUG_CHARS = Regex("[^a-z0-9]+")
 
 /**
  * NguonC has its own schema, no taxonomy-list or home endpoint, and absolute image
- * urls. It publishes embed pages only, so its titles browse but never play.
+ * urls. It publishes embed pages only, which the player shows in a WebView (see [embedReferer]).
  */
 fun nguoncSource(api: SourceApi): MovieSource = MovieSource(
   id = SourceId.NGUONC,
@@ -117,7 +117,7 @@ private fun nguoncEpisodes(servers: List<JsonElement>): List<EpisodeServer> = se
     episodes = server.array("items").mapNotNull { itemElement ->
       val item = itemElement.obj() ?: return@mapNotNull null
       val name = item.str("name").orEmpty()
-      // No direct stream: the HLS-only player has nothing to attach to.
+      // No direct stream: the embed page carries its playlist encrypted and decrypts it in its own script.
       Episode(name = name, slug = item.str("slug").orEmpty(), filename = name, streamUrl = "", embedUrl = item.str("embed").orEmpty())
     },
   )

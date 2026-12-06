@@ -77,8 +77,14 @@ class UserDataStoreTest {
   }
 
   @Test
-  fun aStoredPreferenceForADisabledSourceFallsBackToVsmov() {
+  fun aStoredNguoncPreferenceReadsAsNguonc() {
     kv.putString("@movie_app/preferred_source", """{"state":{"preferredSourceId":"nguonc"},"version":0}""")
+    assertEquals(SourceId.NGUONC, store.preferredSource())
+  }
+
+  @Test
+  fun aStoredPreferenceForAnUnknownSourceFallsBackToVsmov() {
+    kv.putString("@movie_app/preferred_source", """{"state":{"preferredSourceId":"ophim"},"version":0}""")
     assertEquals(SourceId.VSMOV, store.preferredSource())
   }
 

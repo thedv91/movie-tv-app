@@ -19,8 +19,8 @@ class FromSourcesTest {
     }
 
   @Test
-  fun theChainLeavesOutDisabledSources() {
-    assertEquals(listOf(SourceId.KKPHIM, SourceId.VSMOV), movieSources(HttpJson(OkHttpClient())).map { it.id })
+  fun theChainHoldsEveryEnabledSourceInDefaultOrder() {
+    assertEquals(listOf(SourceId.KKPHIM, SourceId.VSMOV, SourceId.NGUONC), movieSources(HttpJson(OkHttpClient())).map { it.id })
   }
 
   @Test

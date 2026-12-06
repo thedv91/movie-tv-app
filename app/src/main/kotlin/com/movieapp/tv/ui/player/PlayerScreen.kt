@@ -53,6 +53,8 @@ import com.movieapp.tv.PlayerRoute
 import com.movieapp.tv.data.image.BACKDROP_IMAGE_QUALITY
 import com.movieapp.tv.data.image.BACKDROP_IMAGE_WIDTH
 import com.movieapp.tv.data.image.sizedImageUrl
+import com.movieapp.tv.data.source.embedReferer
+import com.movieapp.tv.data.source.isPlayableEmbedUrl
 import com.movieapp.tv.domain.Episode
 import com.movieapp.tv.domain.Movie
 import com.movieapp.tv.domain.MovieType
@@ -98,7 +100,8 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
   val targetServer = movie?.episodes?.firstOrNull { it.serverName == route.serverName } ?: movie?.episodes?.firstOrNull()
   val targetEpisode = targetServer?.episodes?.firstOrNull { it.slug == route.episodeSlug } ?: targetServer?.episodes?.firstOrNull()
   val streamUrl = targetEpisode?.streamUrl.orEmpty()
-  if (movie == null || targetServer == null || targetEpisode == null || streamUrl.isEmpty()) {
+  val embedUrl = targetEpisode?.embedUrl?.takeIf(::isPlayableEmbedUrl).orEmpty()
+  if (movie == null || targetServer == null || targetEpisode == null || (streamUrl.isEmpty() && embedUrl.isEmpty())) {
     Column(Modifier.fillMaxSize().background(Color.Black), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
       Text("Không tìm thấy nguồn phát", color = Color.White, fontSize = 18.sp)
       TvButton(onClick = back, label = "Quay lại")
@@ -117,10 +120,13 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
 
   // Updated from the player's progress tick; read when saving.
   val position = remember { doubleArrayOf(route.startPosition, 0.0) }
-  var playbackStarted by remember { mutableStateOf(savedProgress == null) }
+  // An embed page spends its first seconds on a bot check and often a pre-roll; it counts as started
+  // only once it reports the film playing, so leaving before that saves no 0 s record.
+  var playbackStarted by remember { mutableStateOf(savedProgress == null && streamUrl.isNotEmpty()) }
 
   fun saveProgress() {
-    // While the resume question is open nothing has played; saving then would overwrite the record it offers.
+    // Until playback starts (the resume question is open, or an embed page has not reached the resume
+    // point yet) the position is not the viewer's; saving it would overwrite the record being resumed.
     if (!playbackStarted) return
     session.saveProgress(
       WatchProgress(
@@ -152,6 +158,38 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
     replace(PlayerRoute(movie.slug, episode.slug, targetServer.serverName, 0.0, movie.sourceId?.id))
   }
 
+  val view = LocalView.current
+  DisposableEffect(view) {
+    view.keepScreenOn = true
+    onDispose { view.keepScreenOn = false }
+  }
+
+  fun reportProgress(current: Double, duration: Double) {
+    position[0] = current
+    position[1] = duration
+  }
+
+  fun leave() {
+    saveProgress()
+    back()
+  }
+
+  if (streamUrl.isEmpty()) {
+    EmbedPlayer(
+      embedUrl = embedUrl,
+      referer = embedReferer(movie.sourceId),
+      // The page draws its own controls and cannot host the resume question, so it resumes at once.
+      startPosition = savedProgress?.positionSeconds ?: route.startPosition,
+      // The embed player reports only once the film plays from the resume point.
+      onProgress = { current, duration ->
+        reportProgress(current, duration)
+        playbackStarted = true
+      },
+      onBack = ::leave,
+    )
+    return
+  }
+
   TvMoviePlayer(
     sourceUrl = streamUrl,
     posterUrl = sizedImageUrl(movie.posterUrl, BACKDROP_IMAGE_WIDTH, BACKDROP_IMAGE_QUALITY),
@@ -165,15 +203,9 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
     nextEpisodeTitle = nextEpisode?.name,
     onNextEpisode = nextEpisode?.let { { playEpisode(it) } },
     onSelectEpisode = ::playEpisode,
-    onProgress = { current, duration ->
-      position[0] = current
-      position[1] = duration
-    },
+    onProgress = ::reportProgress,
     onPlaybackStarted = { playbackStarted = true },
-    onBack = {
-      saveProgress()
-      back()
-    },
+    onBack = ::leave,
   )
 }
 
@@ -215,11 +247,6 @@ private fun TvMoviePlayer(
   }
   DisposableEffect(controller) { onDispose { controller.release() } }
 
-  val view = LocalView.current
-  DisposableEffect(view) {
-    view.keepScreenOn = true
-    onDispose { view.keepScreenOn = false }
-  }
   // Audio must not carry on behind the launcher.
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (controller.isPlaying) controller.pause() }
 

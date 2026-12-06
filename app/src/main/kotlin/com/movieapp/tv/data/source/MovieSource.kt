@@ -30,9 +30,9 @@ class MovieSource(
  * each with its API base urls (primary first, then mirrors; see [SourceApi]). Adding a source
  * takes an entry here, a [SourceId] entry and its adapter file.
  *
- * The player can only attach to a direct HLS stream: KKPhim exposes one, VSMov's is derived
- * from its embed url, and NguonC serves embed pages only, so it stays out of the chain while
- * [SourceId.NGUONC] is not enabled.
+ * KKPhim exposes a direct HLS stream and VSMov's is derived from its embed url, so both play in
+ * ExoPlayer. NguonC serves embed pages only, which the player shows in a WebView. A source whose
+ * [SourceId] is not enabled stays out of the chain.
  */
 fun movieSources(http: HttpJson): List<MovieSource> = listOf(
   kkphimSource(SourceApi(http, "https://phimapi.com/v1/api")),

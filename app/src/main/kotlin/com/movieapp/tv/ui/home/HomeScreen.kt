@@ -41,6 +41,7 @@ import com.movieapp.tv.FilterRoute
 import com.movieapp.tv.ListRoute
 import com.movieapp.tv.LocalAppContainer
 import com.movieapp.tv.SearchRoute
+import com.movieapp.tv.data.trending.TrendingCategory
 import com.movieapp.tv.domain.SourceId
 import com.movieapp.tv.ui.components.CardActions
 import com.movieapp.tv.ui.components.preloadCardImages
@@ -60,6 +61,11 @@ private val HOME_LIST_ROWS = listOf(
   "phim-bo" to "Phim Bộ",
   "hoat-hinh" to "Hoạt Hình",
   "tv-shows" to "TV Shows",
+)
+
+private val TRENDING_ROWS = listOf(
+  TrendingCategory.TV to "Phim Bộ Xem Nhiều",
+  TrendingCategory.FILMS to "Phim Lẻ Xem Nhiều",
 )
 
 private val HOME_GENRE_SLUGS = listOf(
@@ -171,6 +177,9 @@ fun HomeScreen(navigate: (NavKey) -> Unit) {
             )
           }
         }
+        TRENDING_ROWS.forEach { (category, title) ->
+          item(key = "trending:${category.name}", contentType = "row") { TrendingRow(category, title, lead, actions, focusMemory) }
+        }
         item(key = "featured", contentType = "row") {
           ContentRow(
             title = "Phim Mới Cập Nhật",
@@ -219,6 +228,12 @@ private fun WarmHomeRows(lead: SourceId, ready: Boolean) {
         preloadCardImages(context, page.items, WARMED_IMAGES_PER_ROW)
       }
     }
+    TRENDING_ROWS.forEach { (category, _) ->
+      launch {
+        val movies = tryOrNull { container.queryCache.get(container.movies.trending(category, lead)) } ?: return@launch
+        preloadCardImages(context, movies, WARMED_IMAGES_PER_ROW)
+      }
+    }
   }
 }
 
@@ -234,6 +249,21 @@ private fun ListRow(slug: String, title: String, lead: SourceId, actions: CardAc
     actions = actions,
     focusMemory = focusMemory,
     rowKey = "list:$slug",
+  )
+}
+
+@Composable
+private fun TrendingRow(category: TrendingCategory, title: String, lead: SourceId, actions: CardActions, focusMemory: FocusMemory) {
+  val query = rememberQuery(LocalAppContainer.current.movies.trending(category, lead))
+  ContentRow(
+    title = title,
+    items = query.data.orEmpty(),
+    isLoading = query.isLoading,
+    isError = query.isError,
+    onRetry = query.retry,
+    actions = actions,
+    focusMemory = focusMemory,
+    rowKey = "trending:${category.name}",
   )
 }
 

@@ -11,6 +11,10 @@ import com.movieapp.tv.data.source.fromSources
 import com.movieapp.tv.data.source.isVsmovEmbed
 import com.movieapp.tv.data.source.ledBy
 import com.movieapp.tv.data.subtitle.parseSubtitleCues
+import com.movieapp.tv.data.trending.TRENDING_FEED_URL
+import com.movieapp.tv.data.trending.TrendingCategory
+import com.movieapp.tv.data.trending.parseTrendingFeed
+import com.movieapp.tv.data.trending.resolveOn
 import com.movieapp.tv.domain.Category
 import com.movieapp.tv.domain.Movie
 import com.movieapp.tv.domain.PagedMovies
@@ -35,7 +39,7 @@ data class InProgressItem(val movie: Movie, val progress: WatchProgress)
 /**
  * Every catalogue read goes through here, keyed by the source that leads the fallback
  * chain. Freshness windows: featured and list rows 5 minutes, genre and country lists
- * 10, detail 5, search 2.
+ * 10, detail 5, search 2, trending 30.
  */
 class MovieRepository(
   private val sources: List<MovieSource>,
@@ -65,6 +69,25 @@ class MovieRepository(
     }
 
   fun movie(slug: String, lead: SourceId): Query<Movie> = movieQuery(slug, lead)
+
+  /**
+   * One category of Netflix's weekly Top 10 in Vietnam, in chart order. Each title opens on
+   * the first source in the chain that carries it and answers, so its card is pinned to that
+   * source. A title no source can serve is left out of the row; a row left with no title
+   * fails, so the screen offers a retry instead of hiding it.
+   */
+  fun trending(category: TrendingCategory, lead: SourceId): Query<List<Movie>> =
+    Query("trending:${category.name}:${lead.id}", 30 * MINUTE_MS, ListSerializer(Movie.serializer())) {
+      val chain = sources.ledBy(lead)
+      val entries = cache.get(trendingFeedQuery).items.filter { it.category == category }.sortedBy { it.rank }
+      val movies = coroutineScope {
+        entries.map { entry -> async { entry.resolveOn(chain) } }.awaitAll().filterNotNull()
+      }
+      if (movies.isEmpty()) throw NoSuchElementException("No trending title could be opened")
+      // The row is persisted for cold starts and draws cards only; episode lists would bloat
+      // the disk entry, and the detail screen loads its own copy.
+      movies.map { it.copy(episodes = null) }
+    }
 
   /** Called when a card gains focus, so the detail screen opens from cache. */
   fun prefetchMovie(slug: String, lead: SourceId) = cache.prefetch(movieQuery(slug, lead))
@@ -109,6 +132,9 @@ class MovieRepository(
 
   suspend fun subtitleCues(url: String): List<SubtitleCue> =
     cache.get(Query("cues:$url", Long.MAX_VALUE) { parseSubtitleCues(http.getText(url)) })
+
+  /** Shared by both trending rows, so the feed is downloaded once. */
+  private val trendingFeedQuery = Query("trendingFeed", 30 * MINUTE_MS) { parseTrendingFeed(http.getText(TRENDING_FEED_URL)) }
 
   private fun featuredQuery(lead: SourceId) =
     Query("featured:${lead.id}", 5 * MINUTE_MS, ListSerializer(Movie.serializer())) {

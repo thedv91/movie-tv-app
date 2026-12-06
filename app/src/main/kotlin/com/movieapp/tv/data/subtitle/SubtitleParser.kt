@@ -14,7 +14,8 @@ private val LINE_SEPARATOR = Regex("\\r?\\n")
 
 /** Styling tags (`<i>`, `<c.yellow>`, `<v Speaker>`) and ASS overrides (`{\\an8}`) mean nothing in plain text. */
 private val TAG = Regex("<[^>]*>")
-private val ASS_OVERRIDE = Regex("\\{\\\\[^}]*}")
+// The closing brace is escaped: Android's ICU regex rejects a bare "}" that the JVM accepts.
+private val ASS_OVERRIDE = Regex("\\{\\\\[^}]*\\}")
 
 /** Parses WebVTT or SubRip text into cues sorted by start time. */
 fun parseSubtitleCues(raw: String): List<SubtitleCue> {

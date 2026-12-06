@@ -1,0 +1,104 @@
+# Parity checklist
+
+One row per behaviour the React Native app (`movie-app`, 1.0.2) commits to, taken from
+its `docs/decisions/`, `docs/features/tv-player.md` and `docs/GLOSSARY.md`. The
+native app is done only when every row is checked or carries a reason.
+
+Status values: `open`, `test` (an automated test covers it), `emu` (checked by hand on
+the `MovieTV_1080p` Android TV emulator, API 33, 1920x1080), `tv` (checked on the
+physical TV), `n/a` (with the reason; needs a native ADR when the RN mechanism does
+not carry over).
+
+## Data and sources
+
+| # | Behaviour | Source of truth | Status |
+| - | --------- | --------------- | ------ |
+| D1 | Fallback chain KKPhim, VSMov, NguonC (NguonC is off in this build, see the NguonC row under Deliberate deviations); a miss is a missing endpoint, a throw, or an empty result; empty from a reachable source beats an error | ADR 0005, `fromSources` | test |
+| D2 | 8 s timeout per source client | ADR 0005, `src/lib/api.ts` | open |
+| D3 | Viewer picks the lead source; default VSMov; persisted | ADR 0011, `useSourceStore` | test, emu |
+| D4 | Every cache key includes the source; switching back reuses the earlier cache | ADR 0011 | open |
+| D5 | Search asks the preferred source only, no fallback | ADR 0011 | open |
+| D6 | Each source projected onto OPhim shapes; KKPhim swaps `thumb_url`/`poster_url`, maps `ongoing` to `updating`, prefixes `https://phimimg.com/` | `movieSources.ts`, `vsmovAdapter`, `nguoncAdapter` | test |
+| D7 | VSMov `link_m3u8` derived from `link_embed` by string rewrite | ADR 0010, `toVsmovStreamUrl` | test |
+| D8 | NguonC-only title browses but shows "Không tìm thấy nguồn phát" on play (not reachable while NguonC is off, see the NguonC row under Deliberate deviations) | ADR 0005 | test, emu |
+| D9 | HTML stripped from `content`; image URLs assembled in the transformer layer only | CLAUDE.md, `movieTransformer` | test |
+| D10 | Cache freshness: featured and genre rows 5 min, genre and country lists 10 min, detail 5 min, search 2 min. The RN CLAUDE.md says 10 min for detail, but `useMovie` sets no `staleTime` and takes the 5 min default; the code wins | `src/hooks/api/movies.ts`, `src/app/_layout.tsx` | open |
+| D11 | Home genre rows from `HOME_GENRE_SLUGS`, quick tiles from `HOME_QUICK_CATEGORIES`, list rows from `HOME_LIST_ROWS` | `src/lib/constants.ts` | emu |
+| D12 | Images resized through wsrv.nl (cards 320, backdrop 1280), hosts in `IMAGE_PROXY_BLOCKED_HOSTS` through Photon with the source query string stripped and `ssl=1` | ADR 0003, 0008, `sizedImageUrl` | open |
+
+## Profiles and progress
+
+| # | Behaviour | Source of truth | Status |
+| - | --------- | --------------- | ------ |
+| P1 | Three seed profiles on first launch; a default active profile picked at startup | `LocalProfileStore`, `BootstrapProvider` | test |
+| P2 | Progress saved every 10 s, never from the playback tick | tv-player.md, `PROGRESS_SAVE_INTERVAL_MS` | emu |
+| P3 | Progress records its source; Continue Watching and resume reopen on that source; records without a source use the preferred one | ADR 0012 | open |
+| P4 | "In progress" excludes records past `COMPLETION_THRESHOLD`; unknown duration counts as in progress; newest first | `LocalProgressStore.getInProgressMovies` | test |
+| P5 | MovieCard progress bar shows the most recent record for the movie id | ADR 0012 | open |
+| P6 | Every stored value from 1.0.2 survives install-over | `docs/migration/mmkv-layout.md` | test |
+
+## Player
+
+| # | Behaviour | Source of truth | Status |
+| - | --------- | --------------- | ------ |
+| L1 | Any D-pad press reveals the control bar; scrubber focused when it appears | ADR 0001 | emu |
+| L2 | Two focus zones: seek bar (Left/Right seek, OK play/pause) and buttons (native focus) | ADR 0007 | emu |
+| L3 | Taps coalesce into one seek after `SEEK_COMMIT_DEBOUNCE_MS`; hold ramps through `SEEK_ACCEL_TIERS` and commits on release | ADR 0001, `useTVSeekController` | emu |
+| L4 | Every interaction resets `CONTROLS_AUTO_HIDE_MS` | ADR 0001 | open |
+| L5 | Back dismisses first: panel, then controls, then exit | ADR 0001, `useTVRemoteHandler` | emu |
+| L6 | Side panels (episodes, speed, subtitles) trap focus while open and return focus to the opening button on close | ADR 0007 | emu |
+| L7 | Seek bar Down always goes to the play button | ADR 0007 | open |
+| L8 | Start position and initial play state applied once per source load, again after retry | tv-player.md (`hasAppliedLoadRef`) | open |
+| L9 | Resume dialog for a saved position | `TVResumeDialog` | emu |
+| L10 | Next-episode countdown in the closing seconds and after the end; ended overlay | `useAutoPlayCountdown`, `TVEndedOverlay`, `TVNextEpisodeCard` | open |
+| L11 | Episode changes forward the `source` param | tv-player.md, ADR 0012 | open |
+| L12 | Playback speed panel | `TVSpeedPanel` | open |
+| L13 | Play/pause flash | `TVPlayPauseFlash` | open |
+| L14 | VSMov soft subtitles read from the embed page; a page of unexpected shape yields no tracks and the video still plays | ADR 0010, `fetchVsmovSubtitles` | test, emu |
+| L15 | Subtitle parser accepts WebVTT and SubRip in files named `.vtt`, `.` or `,` before milliseconds | ADR 0010, `parseSubtitleCues` | test |
+| L16 | Vietnamese selected by default; panel switches Off and each track | ADR 0010 | open |
+| L17 | Subtitle style (font, colour, size, position) steps on OK, persisted once for all titles, sample text shown while the panel is open | tv-player.md, `useSubtitleStyleStore` | open |
+| L18 | Five embedded fonts at weight 600 plus system Roboto and Roboto Condensed, each with full Vietnamese coverage | ADR 0013 | open |
+| L19 | Subtitles sit at least `SUBTITLE_BOTTOM_WITH_CONTROLS` (180) from the bottom while controls show | tv-player.md | open |
+| L20 | Screen kept awake during playback | `expo-keep-awake` | open |
+
+## Screens and shell
+
+| # | Behaviour | Source of truth | Status |
+| - | --------- | --------------- | ------ |
+| S1 | Drawer with Home, Search, Profile | `src/app/(drawer)` | open |
+| S2 | Home: header with source switcher, hero carousel, quick category tiles, Continue Watching, list rows, genre rows; vertical virtualisation never lands focus on an unrendered row | ADR 0002, `index.tsx` | emu |
+| S3 | Detail screen | `src/app/movie/[slug].tsx` | emu |
+| S4 | List screen and filter screen | `list/[type].tsx`, `filter.tsx` | emu |
+| S5 | Search: on-screen keyboard; mic key only when recognition is available, inside the grid; `vi-VN` interim results; final transcript submitted at 2+ characters | ADR 0006 | emu (keyboard only; voice not tried) |
+| S6 | `RECORD_AUDIO` and `<queries>` for katniss and googlequicksearchbox | ADR 0006 | open |
+| S7 | Full-screen splash from `splash_tv.png`, no animated icon on Android 12+ | ADR 0004 | open |
+| S8 | Brand accent `#FCC01B` with `#141414` text on it, one token | ADR 0009 | emu |
+| S9 | Error and skeleton states | `ErrorState`, `Skeleton*` | emu |
+| S10 | Leanback launcher entry, `com.movieapp.tv`, installs over 1.0.2 (same signing certificate) | app.json, `releases/app-release-1.0.2.apk` | open |
+
+Rows still to extract: every remaining component in `src/components/tv/` (GenrePicker,
+MasonryMovie, ProfileCard, FilterSelect, SourceSwitcher, HomeHeader) gets a row once
+its behaviour is read.
+
+## Deliberate deviations from the React Native build
+
+Each one is a behaviour the native app changes on purpose. Anything not listed here
+matches the RN build or is a bug.
+
+| Behaviour | RN build | Native app | Why |
+| --------- | -------- | ---------- | --- |
+| Home genre row heading when VSMov returns an empty title | Blank heading | Label from `GENRE_LABELS`, else the slug | A row with no heading reads as a layout bug |
+| Player screen while the movie detail loads | "Không tìm thấy nguồn phát" while the detail loads | Black screen until the detail arrives | The message is only true once the detail has no stream |
+| Progress save while the resume dialog is open | The 10 s save runs while the dialog is open | No save until the viewer answers | A save from behind the dialog would overwrite the position the dialog offers |
+| "Thử lại" on a playback error | Restarts from the start position | Restarts from the current position | The viewer loses no time to a network blip |
+| App sent to the background | No explicit pause | Playback pauses on `ON_STOP` | Audio from a hidden player on a TV is a bug report |
+| A failed background refetch | The error state can replace data already on screen | Data stays on screen | A transient network error does not blank a screen the viewer is reading |
+| Hero backdrop blur on Android below 12 | Blurred | Not blurred | `Modifier.blur` needs API 31; the image still shows, darkened |
+| A stored progress or profile record with a missing field or a null number | Read as it is; bad values flow into the UI | Left out of the app, kept in storage and written back on every save | A typed decode of one bad record would otherwise stop the app at launch |
+| Movie card at rest, on every screen with cards (Home, Detail, List, Filter, Search) | Artwork with quality, language and rating badges, episode label and title on every card | Artwork and progress bar only; badges, episode label and title appear on the focused card | Measured on a Sony BRAVIA 2K (Android 9): the text on six cards cost about 200 ms in the frame a row scrolled into view, the artwork under 10 ms |
+| Focus on a movie card or a Home category tile | Grows (cards 1.08, tiles 1.05) and gains a white border | White border only | Product choice for the Android TV build |
+| NguonC source | Offered in the source switcher and used in the fallback chain; its titles browse but cannot play | Left out of the switcher and the fallback chain (`SourceId.NGUONC` has `enabled = false`); a stored NguonC preference reads as VSMov | NguonC publishes embed pages only, and its embed page did not start playback inside an Android WebView on the Sony BRAVIA |
+| Home header (filter, search, source switcher) | Floats over the list at all times, so rows scrolled under it sit behind the buttons | Shown only while the list rests at the top; it fades out as soon as the list scrolls | The floating header covered the category tiles and rows scrolled beneath it |
+| Detail page back control | A "Quay lại" button next to the play button | A round icon-only back button (content description "Quay lại") in the top-left corner of the banner | Product choice for the Android TV build |
+| Up/Down and Back on the ended or error screen | Up/Down marks the hidden control bar visible, so the next Back only hides it | Up/Down moves focus between the screen's buttons; one Back leaves | No control bar is drawn there, so a Back spent hiding it does nothing visible |

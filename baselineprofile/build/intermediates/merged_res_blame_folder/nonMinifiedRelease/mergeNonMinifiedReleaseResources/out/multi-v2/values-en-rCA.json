@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.movieapp.tv.baselineprofile-mergeNonMinifiedReleaseResources-16:/values-en-rCA/values-en-rCA.xml",
+            "map": [
+                {
+                    "source": "/Users/harryduong/.gradle/caches/9.9.3/transforms/b002134c9bf36181175fe4807da4fdca/transformed/core-1.9.0/res/values-en-rCA/values-en-rCA.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,321 @@
+{
+    "status": "success",
+    "paginate": {
+        "current_page": 1,
+        "total_page": 6,
+        "total_items": 59,
+        "items_per_page": 10
+    },
+    "items": [
+        {
+            "id": "eyJpdiI6ImNVRUVOR3RuU2VZcStXZ2crSi9JU0E9PSIsInZhbHVlIjoiUmMrMUhBNHdzQUErK0s0S2wzUWhNZz09IiwibWFjIjoiMjM3NzI5MTgyNzJkYmFmOTA5MGE4MDM1MWYzMjBiNGM2ZmU2OTNkMTk1Y2IzMjY4MTIxYTA4NWExMDVhNWVkOCJ9",
+            "name": "Tay Đua Huyền Thoại",
+            "original_name": "Trading Paint",
+            "slug": "tay-dua-huyen-thoai",
+            "year": 2019,
+            "description": "Sự tương tác giữa cha và con trai thật ma mị và vui nhộn, tôi nghĩ rằng tôi đang xem một bộ phim Giáng sinh của Hallmark. Tất cả chúng ta đều mới, họ sẽ giành chiến thắng trong cuộc đua cuối cùng, họ luôn làm vậy, nhưng hãy cho chúng ta một câu chuyện. Xuống và ra ngoài, không đủ tiền để cạnh tranh với các ông lớn, tìm thấy tiền, chiến thắng cuộc đua, nụ cười xung quanh. Giống như xem bộ phim Titanic, tất cả chúng ta đều biết con tàu bị chìm, và chúng ta đều biết rằng họ sẽ thắng. \"Stumpy\" của Kevin Dunn là nhân vật duy nhất tôi quan tâm từ xa. Nhưng tôi đã xem nó, tất cả ... cách .... cách ...... xuyên suốt",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "87 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Karzan Kader",
+            "casts": "John Travolta, Shania Twain, Michael Madsen",
+            "tmdb": {
+                "id": 474214,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/474214"
+            },
+            "imdb": {
+                "id": "tt7052494",
+                "url": "https://www.imdb.com/title/tt7052494/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-45602337b0d3b7785cfeee502a5376cdb7cebd60af50f947258fc704245f861a.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-a8b47096eedb753c43d9d57255197fd0388f12f0801e85598db2e3080c1858ed.webp",
+            "poster_url": "https://img.nguonc.com/images/img-9bd69cf3849b17a23aa0c07d975d98cda3c680bcc8ae4e93d1f409615354fc80.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-26df68fc8ae0bfb8c58b59ebea2589867a130573467b9d61edce95682b8164d7.webp",
+            "created": "2023-07-03T08:00:43.000000Z",
+            "modified": "2023-07-13T11:12:57.000000Z"
+        },
+        {
+            "id": "eyJpdiI6ImNGRG9VbUVONk1vTFF3cUNWWHl1cVE9PSIsInZhbHVlIjoiQlJlamhXbjE5b2pCc0FueW1PdFB1dz09IiwibWFjIjoiYTFjNDYxYmMyMGIyZTIxN2NhZmU4ODQ5MGY2Yjc1OWJmNmQ2YTc1YTA2MTdhNjJhZmVlNTZjNjVmZGUyZjUyNyJ9",
+            "name": "Tay Đua Kiệt Xuất",
+            "original_name": "Rally Road Racers",
+            "slug": "tay-dua-kiet-xuat",
+            "year": 2023,
+            "description": "Bộ phim kể về một chú cu li chậm chạp tên Trí (Zhi) có niềm say mê với tốc độ. Ngôi làng nơi Trí và bà ngoại sống đang đứng trước nguy cơ bị phá hủy để xây dựng một khu trung tâm sang trọng. Khi đó, Trí đã đặt cược với Quang Phế (Vainglorious) - nhà đương kim vô địch của cuộc đua Con đường Tơ lụa (Silk Road Rally). Với sự giúp đỡ của một nhà cựu vô địch đua xe, Trí tham gia Cuộc đua Con đường Tơ lụa kéo dài bốn ngày với hy vọng chiến thắng để cứu ngôi làng cũng như thực hiện ước mơ đua xe của mình.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "92 phút",
+            "quality": "HD",
+            "language": "Vietsub + Lồng Tiếng",
+            "director": "Ross Venokur",
+            "casts": "Jimmy O. Yang, Lisa Lu, Chloe Bennet",
+            "tmdb": {
+                "id": 1008102,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1008102"
+            },
+            "imdb": {
+                "id": "tt8417168",
+                "url": "https://www.imdb.com/title/tt8417168/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-58630a8e3db68d7630ecf17edb6f04cc2d74e3187acfc9ba0f5b61e95e11c180.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-ff7d28f04d3ae1a3f9748c0b0b58486004e80096480c9a3f143ce5a600e966a6.webp",
+            "poster_url": "https://img.nguonc.com/images/img-073590a7a1122d99b63b88eba1def6a7e489d72631da898a3f04d2558764050c.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-353fbf8db1f30f47150ae24e3dfc8a317094188f96a0cf082ca2b2c589c1e61b.webp",
+            "created": "2023-06-24T14:51:22.000000Z",
+            "modified": "2025-09-25T16:12:01.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IlU2MDNhRFRvMUIza3IyNkFNNTFxL2c9PSIsInZhbHVlIjoiY2l2MXBLR0ErS2VWOWZFMG95NVBmQT09IiwibWFjIjoiYzcxZGQ3NDBhNmFjYzc4NTJhZjNlNGQ0YmZmNjA2NGVjYmY2MDgxZTA4NjA4ZWY1Y2Y3Njk0ZDFiYjExMjFlNSJ9",
+            "name": "Đại Mộng Tây Du: Ngũ Hành Sơn",
+            "original_name": "Journey To The West: The Five Elements Mountains",
+            "slug": "dai-mong-tay-du-ngu-hanh-son",
+            "year": 2022,
+            "description": "Tôn Ngộ Không đại náo thiên cung phạm phải tội tài trời. Tổ Sư Bồ Đề hy sinh để đổi lấy mạng sống của Tôn Ngộ Không, bị Phật Tổ đày xuống chân núi Ngũ Hành để sám hối tội lỗi.Thái Bạch Kim Tinh muốn đưa Tổ sư Bồ Đề trở lại núi ở Linh Đài, nhưng bị ma vương Thế Nguyên chặn lại, vì vậy Thái Bạch Kim Tinh không còn cách nào khác, đành phải nhờ Tôn Ngộ Không ở chân núi Ngũ Hành để tiếp tục hoàn thành tâm nguyện cuối cùng của Tổ sư Bồ Đề. Tuy khó khắn nhưng Tôn Ngộ Không đều đã vượt qua và hoàn thành con đường cứu chuộc bản thân.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "95 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Jin Lijun",
+            "casts": "Chen Xinzhe, Fu Mengni, Chi Chongrui",
+            "tmdb": {
+                "id": 1027502,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1027502"
+            },
+            "imdb": {
+                "id": null,
+                "url": null
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-6da2bdfd9d86fa704e5a58deb6e970ca511b3320afb8d1b90283c5ed9626d155.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-4d2ae74a23d401a02537fa9de39be79f13c19ee384d7fe514de61ee45a2e857d.webp",
+            "poster_url": "https://img.nguonc.com/images/img-ad9822cf5e7f31ee577479547cd90e900b15571fb17584e733bcf79be9cde2e4.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-a6065d3223e6c793510fc0613d8a939bed3655fe6ccec166e12a8bf8a9ad909e.webp",
+            "created": "2023-06-27T12:12:20.000000Z",
+            "modified": "2024-12-04T14:29:25.000000Z"
+        },
+        {
+            "id": "eyJpdiI6Ik9aTFdqNHFZVzR1a2RHUlRadXpCcGc9PSIsInZhbHVlIjoiajFpYmYxakRLYStOWGorV29SNlQ2Zz09IiwibWFjIjoiZGJjNDdhMTVhODMwOTMzYjNiNTFkM2U2M2M3MmEyNDMwM2Q2NjRmNDJhZjYxNmU0MzNhNjM2ZDc4ZjgxZWJmZSJ9",
+            "name": "Ma Đồng Tây Du Hồng Hài Nhi",
+            "original_name": "Awakened Demon",
+            "slug": "ma-dong-tay-du-hong-hai-nhi",
+            "year": 2021,
+            "description": "Bộ phim kể về câu chuyện Hồng Hài Nhi được Quan Âm nhận làm Thiện Tài đồng tử, tuân lệnh sư phụ đến Thiên Cơ Thí Luyện để tu hành. Hồng Hài Nhi một lòng muốn trở thành anh hùng, nhưng vì thân phận hỗn hợp giữa tiên và yêu nên đã bị mọi người bài xích. Đối mặt với sự hiểu lầm của mọi người và đại nạn sắp tới của Tam giới, trong lúc quan trọng Hồng Hài Nhi dứt khoát vứt bỏ thành kiến, buông bỏ lòng hiếu chiến, cùng Na Tra, Tiểu Long Nữ và những người khác dũng cảm đối mặt với cái ác, cuối cùng chiến thắng Ma vương, nhận được sự công nhận của mọi người.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "82 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Chen Juli",
+            "casts": "Geng Yeting, Wa Er, Duan Xingyu",
+            "tmdb": {
+                "id": 869990,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/869990"
+            },
+            "imdb": {
+                "id": null,
+                "url": null
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-65b929fd9611bc2cf247a0cf21cdd5d162c83c75288ecd9925487739066fc2c2.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-2c569f9af3631159a1dc5907f97923ec4bc2b070e42a315fe556e58b7760a4cb.webp",
+            "poster_url": "https://img.nguonc.com/images/img-4ca59a54900e11d20ba1ec1576846d45cec1e745bae8b393735067627d22fda7.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-8ee09fc79b3a1edab495caac9482683d85ebae240030f747bfa83c16e7d40b54.webp",
+            "created": "2023-06-30T03:30:13.000000Z",
+            "modified": "2024-12-02T14:53:14.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IlVHWVFZY0I5Rkt2Q3Q0djdxWGhRaWc9PSIsInZhbHVlIjoiSTB5cDRFSGVkb2lhbG5FVVFpWW8wQT09IiwibWFjIjoiNTg3NjY3OTQxMGNmMjdkYTdhN2IyYjJmY2M2YzlhOWNlMzVkYzk2MDU2OGQ1NzY3YjI1OGZmZDA0NzUwMzM4YyJ9",
+            "name": "Giấc Mộng Tây Du 4: Phục Ma Ký",
+            "original_name": "Dream Journey 4: Biography Of Demon",
+            "slug": "giac-mong-tay-du-4-phuc-ma-ky",
+            "year": 2018,
+            "description": "Trên đường đi lấy kinh, Đường Tăng và Tôn Ngộ Không xảy ra tranh chấp về vấn đề hàng phục yêu quái, Tôn Ngộ Không sử dụng di hình hoán ảnh đại pháp đem pháp lực của mình cho Đường Tăng, còn mình biến thành học thức uyên bác không hề có pháp lực. Di Hình Hoán Ảnh đại pháp chỉ hiệu quả trong 7 ngày, hai người lấy 7 ngày làm hạn định, chia nhau tới hàng phục bàn tơ động thất tiên và Bách Mục Ma Quân tại Hoàng Hoa Quan.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "100 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Ma Zhongxuan",
+            "casts": "Tạ Miêu, Nam Sênh, Bạch Tử Hiên",
+            "tmdb": {
+                "id": 608559,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/608559"
+            },
+            "imdb": {
+                "id": "tt10334770",
+                "url": "https://www.imdb.com/title/tt10334770/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-ee62481ddb27af2e8caa8b1e7ffb46b495b5eb76b7c688f644029700c60b8d67.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-c9b020f00a48f1763c30791b2ccbbc05c2d836a59f30ff96b665fb0ec7eae6d0.webp",
+            "poster_url": "https://img.nguonc.com/images/img-e9b6b923bd401dc7b2cadcf8eba4a969dda36e13e8f16dea399c1c82a5255740.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-a4173e25ec1ff0da3221ecf833bfd3aeca642f62bd496c22ffddd15d5f0ea4df.webp",
+            "created": "2023-06-30T19:39:11.000000Z",
+            "modified": "2024-10-21T05:34:51.000000Z"
+        },
+        {
+            "id": "eyJpdiI6InhWS3M2cmh6ajNDcVNzQzlkSnQ3blE9PSIsInZhbHVlIjoiMGl6Y1JKbnhtWXVGbFdVZXZHMGwrZz09IiwibWFjIjoiMmZkN2EyYWU4ZmE2YzQ3MjAyMDZhMjUyNmIwYjIzYTE2ZDE5ZTE0YjljN2IxZjhiMWYxN2M3OWNhNmRhOThiYSJ9",
+            "name": "Giấc Mộng Tây Du 2: Thiết Phiến Công Chúa",
+            "original_name": "The Dream Journey 2",
+            "slug": "giac-mong-tay-du-2-thiet-phien-cong-chua",
+            "year": 2017,
+            "description": "Giấc Mộng Tây Du 2: Thiết Phiến Công Chúa tại ải Hỏa Diệm Sơn, nhằm phát huy hết pháp lực quạt ba tiêu, Tôn Ngộ Không phụng mệnh Bồ Tát xuyên không quay về 500 trước để lấy bằng được giọt nước mắt của Thiết Phiến công chúa. Từ đây, hành trình thử thách Ngộ Không vô cùng gian nan khi vừa phải thuyết phục công chúa, vừa đối đầu với bọn yêu quái xảo quyệt.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "91 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Đàm Tiêu",
+            "casts": "Tạ Miêu, Hoàng Nhất Lâm, Lý Hạ Bội",
+            "tmdb": {
+                "id": null,
+                "type": null,
+                "season": null,
+                "url": null
+            },
+            "imdb": {
+                "id": null,
+                "url": null
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-5b22d076a8cad59f3eee6c7c5bc8969127fe6421b2f9dccadc3608e87a286c3e.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-68adfeedfb40acec90ccda9c39b1628f6ef8ac174080ae3cc92f3cf25ac8843a.webp",
+            "poster_url": "https://img.nguonc.com/images/img-2f906298fe52518912b7d46ade5e450edc0931736e0cb7e81dded2a8e63e29b2.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-decbb95f55fbd11748d765cc131525933e338a6e11247cd16c683b2692fd402c.webp",
+            "created": "2023-07-01T11:30:20.000000Z",
+            "modified": "2024-10-21T05:32:23.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IjhaeHNIM25oSDVkbjQ0aE9CTDZOemc9PSIsInZhbHVlIjoieVpadEQ5ZEhaVHJTVEpreXFYZU5DQT09IiwibWFjIjoiM2UzMzMyZmQ5MzliOTllZmI0NjdkY2U1YjQyNDAyYmYxNDhhOTQ2NmE2YjZmNThjMGRjODliOTBjYTkwZTQyYSJ9",
+            "name": "Sinh Ngày 10! Tất Cả Các Tay Đua Kamen Cùng Nhau!!",
+            "original_name": "Birth Of The 10Th! Kamen Riders All Together!!",
+            "slug": "sinh-ngay-10-tat-ca-cac-tay-dua-kamen-cung-nhau",
+            "year": 1984,
+            "description": "Sau một đoạn hồi tưởng kể về các Kamen Rider, từ Kamen Rider đầu tiên đến Kamen Rider Super-One, chúng ta nhanh chóng đến với câu chuyện, nơi Ryo Murasame, một sinh viên đại học, cùng với chị gái nhà báo Shizuka của mình trên chuyến bay tới Brazil để báo cáo rằng UFO đã được nhìn thấy ở Amazon. Chỉ để bị bắt, và Shuzuka bị giết ngay trước mắt Ryo vì biết quá nhiều. Tổ chức xấu xa, Badan, sẽ hành quyết Ryo và cấy ghép não của anh ta vào một cơ thể mới, trở thành người máy chiến đấu mới nhất của nó. Tuy nhiên, Ryo sẽ nhớ anh ta là ai và những gì đã xảy ra với anh ta và em gái của anh ta sau một vụ va chạm dữ dội, và sau khi thoát khỏi Badan, anh ta thề sẽ trả thù Badan và thủ lĩnh của nó, Đại sứ Darkness, dẫn đến một trận chiến mà anh ta hợp tác với chín kỵ sĩ trong quá khứ..\r\nRyo Murasame là một phi công lái máy bay. Một ngày nọ, anh ấy đang đưa em gái của mình đi chơi dọc theo Amazon thì họ bị UFO bắn hạ. Họ sống sót chỉ để bị bắt bởi Đế chế Badan. Em gái của anh ta bị giết, trong khi Ryo trở thành Combat Roid được gọi là ZX. Trí nhớ của anh ta bị xóa bởi Đế chế Badan, và anh ta làm việc như một tác nhân xấu xa của họ. Điều này không kéo dài lâu; một tai nạn xảy ra khiến Ryo lấy lại trí nhớ và thoát khỏi Badan. Cùng lúc đó anh gặp kamen rider v3, riderman và super 1, lúc đầu ryo nghĩ họ là kẻ thù của mình nhưng các kỵ sĩ khiến anh nhận ra rằng họ ở đây để đánh bại đế chế badan và ryo tham gia cùng các tay đua kỳ cựu để đánh bại đế chế Badan",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "45 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Minoru Yamada",
+            "casts": "Shun Sugata, Hiroshi Miyauchi, Shunsuke Takasugi",
+            "tmdb": {
+                "id": 270721,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/270721"
+            },
+            "imdb": {
+                "id": "tt0157881",
+                "url": "https://www.imdb.com/title/tt0157881/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-389c270decd9b879b1a5018ec6ace3922bf094219010f28f4304997492c5271c.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-4116422bf0f3524fa76b521dd11e0d782bac19ab044093ed7df16b8403019d7f.webp",
+            "poster_url": "https://img.nguonc.com/images/img-ad4f9d5fcb99edcd8bdcd4833e453d28c4152d6e586155c6df95993cd1fa6e90.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-6e223375cbd2e1fb635646ec5289747be95dc4e4c32ff693eee010be13bbf439.webp",
+            "created": "2023-07-03T14:09:19.000000Z",
+            "modified": "2023-07-15T02:18:16.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IjlFTnlieFdodHRQT010NEZETEExSFE9PSIsInZhbHVlIjoiVS9qdEJocUNEK3RDU0ZVSFlnSEpXUT09IiwibWFjIjoiZGJlZmI1ODFhNzc1ZmUzYWY4MzI3Mjc1NjM1ZGFkYjE1MmJlOWQzMWY0ODg4ZGQ0M2I5OWQ5Y2QzOTlhNzk0MCJ9",
+            "name": "Tình Tay Ba",
+            "original_name": "두여자 - Two Women (Love, in between) - Du Yeoja",
+            "slug": "tinh-tay-ba",
+            "year": 2010,
+            "description": "Khi vợ của một giáo sư đại học phát hiện chồng ngoại tình với sinh viên của mình và gặp người tình, họ trở thành bạn bè và mối quan hệ giữa hai người phụ nữ trở nên thân thiết hơn.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "105 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Chong Yun-su",
+            "casts": "Shin Eun-kyung, Jung Joon-ho, Sim Yi-young",
+            "tmdb": {
+                "id": null,
+                "type": null,
+                "season": null,
+                "url": null
+            },
+            "imdb": {
+                "id": null,
+                "url": null
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-75dadb1feed7cff0705b7977a294e1962e3da35f38d546bd00daaf7080e8e8f3.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-a14916eb42fd16fcc8401bfa1858fc00e24d6a64e84a6ab7328c5e9d66a637c6.webp",
+            "poster_url": "https://img.nguonc.com/images/img-1ce57acbd7d4de30e22caf5a1051f456f43df98a6ccfdae61a272887aea1cd02.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-efe0732b62d93cce4d10b6e3af6fef20f3a59b008bf10e3d7e69dc0ee5c91c6d.webp",
+            "created": "2023-06-30T08:30:55.000000Z",
+            "modified": "2024-03-26T07:16:43.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IkhwNjFPTTZkTFdyVlZJYzA2U0ZnZHc9PSIsInZhbHVlIjoiN1ZrbkRMWDFZQXltZ1ZXUWlDdGs3UT09IiwibWFjIjoiMDEzOWU2NmMzZGQ3NGY3NGYzYTExOGIwODQwMjZiMjA3NmYyNTQzNzk1MGQyNDg1NjU1MjI2ZDI4NjJkNTMxZCJ9",
+            "name": "Nhất Lộ Hướng Tây",
+            "original_name": "Due West: Our Sex Journey",
+            "slug": "nhat-lo-huong-tay",
+            "year": 2012,
+            "description": "Sau khi chia tay với bạn gái Zeta, Frankie đi về phía bắc để bán dâm, nơi anh gặp một cô gái hấp dẫn Celia và nảy sinh tình cảm với cô ấy.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "119 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Mark Wu",
+            "casts": "Trương Kiến Thanh, Gregory Wong, Mark Wu",
+            "tmdb": {
+                "id": 134764,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/134764"
+            },
+            "imdb": {
+                "id": "tt2370792",
+                "url": "https://www.imdb.com/title/tt2370792/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-776a2788e6694c4bead5c4fbb93299c061b64fe34356cac628eb1aa287e3a32c.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-930ada2447bcf1cc348c12748e503ab5e88cf8209ae096d87918e7906c9d2957.webp",
+            "poster_url": "https://img.nguonc.com/images/img-ac1b643caef062fdfbfa21aed50ec0b39eb448e2ed9f78f3cef4e0d3e2a2c1f8.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-0887b335f4b3322919ee7dff8740990b0f9e502bc6099e820a6d32377872be90.webp",
+            "created": "2023-06-30T16:51:15.000000Z",
+            "modified": "2024-04-16T05:52:30.000000Z"
+        },
+        {
+            "id": "eyJpdiI6IkJjWFNYMDVkbWlSNUhjL0VFS1BiZWc9PSIsInZhbHVlIjoiWXBTK0VvRFp1OWFMVGJqekdCUEVGUT09IiwibWFjIjoiMzRiM2UwMmNhZDIxNDBlYzFmMWFjNjRiNWI5OWQxOGU3NTI4OTk1MTIyMDQ2NmVmZDIxNzgzOGM3ZmQxMTA1YSJ9",
+            "name": "Đừng Buông Tay",
+            "original_name": "Don't Let Go",
+            "slug": "dung-buong-tay",
+            "year": 2019,
+            "description": "Jack là một người chú rất ủng hộ Ashley, luôn ở đó khi cô ấy gọi điện. Anh ấy đóng một vai trò lớn trong cuộc sống của cô ấy do mẹ cô ấy bận rộn rất nhiều và bố cô ấy sống theo lối sống xã hội đen. Một ngày nọ, anh ấy (Jack) nhận được một cuộc gọi điên cuồng từ Ashley nhưng bị cắt ngắn. Khi Jack đến nhà Ashley và thấy cả gia đình đã chết. Sau đó, anh ấy bắt đầu nhận được cuộc gọi từ Ashley, người đã gọi từ quá khứ. Jack phải giúp Ashley thay đổi số phận gần như không thể tránh khỏi của cô.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "107 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Jacob Aaron Estes",
+            "casts": "David Oyelowo, Storm Reid, Mykelti Williamson",
+            "tmdb": {
+                "id": 539651,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/539651"
+            },
+            "imdb": {
+                "id": "tt6803212",
+                "url": "https://www.imdb.com/title/tt6803212/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-ed320b71b0b8e137a92c7f47b1e48f43282ad93695e221149dfbd6e48980c776.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-eda5203f8a2200eb84ec75e8aa606b09747b720b792b991e7d8796d54b2e1433.webp",
+            "poster_url": "https://img.nguonc.com/images/img-4e1b746a8cee50b75127f5eec3b76c8e9ac9bcfe9a3a360d94219b87b70d8137.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-f4ebef96cbe37d9942fdb6d468e498ff2778948589b8fe30128cea2ff7d8a1f4.webp",
+            "created": "2023-06-30T17:39:03.000000Z",
+            "modified": "2023-07-11T17:52:32.000000Z"
+        }
+    ]
+}

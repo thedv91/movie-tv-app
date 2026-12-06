@@ -1,0 +1,9 @@
+<resources>
+  <!-- Android 12+ always shows the system splash; its background matches the
+       brand yellow and no animated icon is set. -->
+  <style name="Theme.App.Starting" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@drawable/splashscreen</item>
+    <item name="android:windowFullscreen">true</item>
+    <item name="android:windowSplashScreenBackground">@color/splashscreen_background</item>
+  </style>
+</resources>

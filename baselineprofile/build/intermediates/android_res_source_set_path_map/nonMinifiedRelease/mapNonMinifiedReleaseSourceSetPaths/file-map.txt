@@ -1,0 +1,8 @@
+com.movieapp.tv.baselineprofile-pngs-0 /Users/harryduong/data/projects/movie-app-native/baselineprofile/build/generated/res/pngs/nonMinifiedRelease
+com.movieapp.tv.baselineprofile-updated_navigation_xml-1 /Users/harryduong/data/projects/movie-app-native/baselineprofile/build/generated/updated_navigation_xml/nonMinifiedRelease
+com.movieapp.tv.baselineprofile-packageNonMinifiedReleaseResources-2 /Users/harryduong/data/projects/movie-app-native/baselineprofile/build/intermediates/incremental/nonMinifiedRelease/packageNonMinifiedReleaseResources/merged.dir
+com.movieapp.tv.baselineprofile-packageNonMinifiedReleaseResources-3 /Users/harryduong/data/projects/movie-app-native/baselineprofile/build/intermediates/incremental/nonMinifiedRelease/packageNonMinifiedReleaseResources/stripped.dir
+com.movieapp.tv.baselineprofile-nonMinifiedRelease-4 /Users/harryduong/data/projects/movie-app-native/baselineprofile/build/intermediates/merged_res/nonMinifiedRelease/mergeNonMinifiedReleaseResources
+com.movieapp.tv.baselineprofile-main-5 /Users/harryduong/data/projects/movie-app-native/baselineprofile/src/main/res
+com.movieapp.tv.baselineprofile-nonMinifiedRelease-6 /Users/harryduong/data/projects/movie-app-native/baselineprofile/src/nonMinifiedRelease/res
+gradleHome-0 /Users/harryduong/.gradle

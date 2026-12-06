@@ -1,0 +1,104 @@
+{
+    "status": "success",
+    "movie": {
+        "id": "603effb477d4cf3d69dfce539d71d13a",
+        "name": "Là Yêu",
+        "original_name": "I Like / Su-ki-da / Sukida",
+        "slug": "la-yeu",
+        "year": 2006,
+        "description": "Hai người trẻ gặp nhau khi ở tuổi thiếu niên, kết nối lại khi đã trưởng thành, và dù cả hai đã thay đổi rất nhiều, tình yêu của họ vẫn còn nguyên vẹn.",
+        "total_episodes": 1,
+        "current_episode": "FULL",
+        "time": "104 phút",
+        "quality": "HD",
+        "language": "Vietsub",
+        "director": "Hiroshi Ishikawa",
+        "casts": "Aoi Miyazaki, Eita Nagayama, Hidetoshi Nishijima, Hiromi Nagasaku",
+        "category": {
+            "1": {
+                "group": {
+                    "id": "c4ca4238a0b923820dcc509a6f75849b",
+                    "name": "Định dạng"
+                },
+                "list": [
+                    {
+                        "id": "a87ff679a2f3e71d9181a67b7542122c",
+                        "name": "Phim lẻ"
+                    }
+                ]
+            },
+            "2": {
+                "group": {
+                    "id": "1679091c5a880faf6fb5e6087eb1b2dc",
+                    "name": "Thể loại"
+                },
+                "list": [
+                    {
+                        "id": "c51ce410c124a10e0db5e4b97fc2af39",
+                        "name": "Chính kịch"
+                    },
+                    {
+                        "id": "98f13708210194c475687be6106a3b84",
+                        "name": "Lãng mạn"
+                    },
+                    {
+                        "id": "2a79ea27c279e471f4d180b08d62b00a",
+                        "name": "Tình Cảm"
+                    }
+                ]
+            },
+            "3": {
+                "group": {
+                    "id": "8e296a067a37563370ded05f5a3bf3ec",
+                    "name": "Năm"
+                },
+                "list": [
+                    {
+                        "id": "6ea9ab1baa0efb9e19094440c317e21b",
+                        "name": "2006"
+                    }
+                ]
+            },
+            "4": {
+                "group": {
+                    "id": "67c6a1e7ce56d3d6fa748ab6d9af3fd7",
+                    "name": "Quốc gia"
+                },
+                "list": [
+                    {
+                        "id": "d2ddea18f00665ce8623e36bd4e3c7c5",
+                        "name": "Nhật Bản"
+                    }
+                ]
+            }
+        },
+        "tmdb": {
+            "id": 59273,
+            "type": "movie",
+            "season": null,
+            "url": "https://www.themoviedb.org/movie/59273"
+        },
+        "imdb": {
+            "id": "tt0781511",
+            "url": "https://www.imdb.com/title/tt0781511/"
+        },
+        "thumb_url": "https://img.nguonc.com/images/img-8d3ad83b2b35dd81f9fa3cc52e9613d9df47c2639e1b3f582980152c3d6c54d7.png",
+        "thumb_url_webp": "https://img.nguonc.com/images/img-fb4ac7a5859c3f562262cf1c141e2290ae245011220e5c5476f41fbdd821615c.webp",
+        "poster_url": "https://img.nguonc.com/images/img-c91b732d8b3d90fa1d0c32c5ef7d3fdd9df65121bf07db411d2ea57993baecd1.png",
+        "poster_url_webp": "https://img.nguonc.com/images/img-bcf3ea17df0a00ffbda87f364c1b97434030b7c478b475f0e7394ac7b84da63b.webp",
+        "created": "2026-12-05T05:42:08.000000Z",
+        "modified": "2026-12-05T06:09:13.000000Z",
+        "episodes": [
+            {
+                "server_name": "Vietsub #1",
+                "items": [
+                    {
+                        "name": "FULL",
+                        "slug": "full",
+                        "embed": "https://embed10.streamc.xyz/embed.php?hash=56d306ce8c8462a272411fd200a6071b"
+                    }
+                ]
+            }
+        ]
+    }
+}

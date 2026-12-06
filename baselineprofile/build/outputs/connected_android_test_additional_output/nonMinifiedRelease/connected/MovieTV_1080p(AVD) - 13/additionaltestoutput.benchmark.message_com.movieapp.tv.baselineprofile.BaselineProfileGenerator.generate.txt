@@ -1,0 +1,6 @@
+BaselineProfileGenerator_generate
+Total run time Ns: 534471221338.
+Baseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-05-18-57-38.txt)
+
+To copy the profile use:
+adb -e pull "/sdcard/Android/media/com.movieapp.tv.baselineprofile/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt" .

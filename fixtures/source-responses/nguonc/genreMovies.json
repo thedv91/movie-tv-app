@@ -1,0 +1,316 @@
+{
+    "status": "success",
+    "paginate": {
+        "current_page": 1,
+        "total_page": 772,
+        "total_items": 7716,
+        "items_per_page": 10
+    },
+    "cat": {
+        "name": "Hành động",
+        "title": "Hành động",
+        "slug": "hanh-dong"
+    },
+    "items": [
+        {
+            "name": "Chân Điền Thập Dũng Sĩ",
+            "original_name": "Shadows of the Ten Ninja",
+            "slug": "chan-dien-thap-dung-si",
+            "year": "2026",
+            "description": "Câu chuyện này lấy bối cảnh tại Japan 14 năm sau Trận Sekigahara (1600), khi Tokugawa Ieyasu đánh bại chính quyền Toyotomi và trở thành người cai trị Japan. Sanada Yukimura, một chiến binh đứng về phía Toyotomi, đang bị giam cầm tại Kudoyama dưới chân núi Koya, sống một cuộc đời thầm lặng cùng với các ninja tiếp tục phục vụ ông như những gia thần.",
+            "total_episodes": 8,
+            "current_episode": "Tập 7",
+            "time": "60 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": null,
+            "casts": "Hikaru Iwamoto, Taishi Nakagawa, Masanobu Ando, Rikka Ihara",
+            "tmdb": {
+                "id": 332649,
+                "type": "tv",
+                "season": 1,
+                "url": "https://www.themoviedb.org/tv/332649/season/1"
+            },
+            "imdb": {
+                "id": "tt49276663",
+                "url": "https://www.imdb.com/title/tt49276663/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-4436699b0c8b610baa220cc28c52c8b29b99fc5942d082d2c962acd78a2af0e5.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-bf32d10b92c4b39e81790136fc5dcd651c480fd17f1cf0a2378afdc4a30f6887.webp",
+            "poster_url": "https://img.nguonc.com/images/img-5f17290aaf2115988b802dc0fd90ea0fd97f3e4fb3807f051074483135e15159.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-64b80e01a1550f412bd31071da13031cf285904a842b529edab000e8d5f2a0d2.webp",
+            "created": "2026-10-24T03:26:34.000000Z",
+            "modified": "2026-12-05T13:13:33.000000Z"
+        },
+        {
+            "name": "Mặt Nạ Chu Sa",
+            "original_name": "Shuiro no Kamen / The Vermilion Mask",
+            "slug": "mat-na-chu-sa",
+            "year": "2026",
+            "description": "Peru, thợ học việc làm mặt nạ, đáng lẽ phải biết trước những nguy hiểm từ các Chiếc Mặt Nạ. Bị Mặt Nạ Chiến Thần ám, cậu vô tình sát hại bạn bè và sư phụ mình, huyền thoại Gaston Roux. Đè nặng bởi sự cắn rứt, Peru thề sẽ tiêu hủy mọi chiếc mặt nạ do sư phụ tạo ra trước khi thảm kịch lặp lại. Trên hành trình vòng quanh thế giới để thực hiện sứ mệnh, Peru kết bạn, chiến đấu với kẻ thù và đối mặt với tội lỗi của chính mình.",
+            "total_episodes": 12,
+            "current_episode": "Tập 9",
+            "time": "23 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": null,
+            "casts": "Taihi Kimura, Yuuki Yamamoto, Kazuki Ura, Takanori Hoshino",
+            "tmdb": {
+                "id": 295420,
+                "type": "tv",
+                "season": 1,
+                "url": "https://www.themoviedb.org/tv/295420/season/1"
+            },
+            "imdb": {
+                "id": "tt41153966",
+                "url": "https://www.imdb.com/title/tt41153966/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-6caec44cc06ccf5431e558c4a1066cbaebdd846e02c4ec46d0aff61b79ac7b74.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-b9b1a8bc57a4eda8f1739daf7b2a85133eef2e489758279c57669b7027118c06.webp",
+            "poster_url": "https://img.nguonc.com/images/img-19fefeefa5db9e629a2e458594fa5fdf90e5e76a44ffb81caafea38e49703450.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-8d30a9edae70378a35a9ab21cad8866dbee5c3629d32ae8ee5e8b0f615ef7740.webp",
+            "created": "2026-10-10T11:48:35.000000Z",
+            "modified": "2026-12-05T13:11:30.000000Z"
+        },
+        {
+            "name": "Pokémon Horizons: The Series",
+            "original_name": "Pokemon: Liko to Roy no Tabidachi, Pocket Monsters: Liko to Roy no Tabidachi, Pokemon Horizons: Liko and Roy's Departure",
+            "slug": "pokemon-horizons-the-series",
+            "year": "2023",
+            "description": "Theo dõi Liko và Roy khi họ làm sáng tỏ những bí ẩn xung quanh họ và chạm trán với Friede, Thuyền trưởng Pikachu, Amethio và những người khác trong cuộc phiêu lưu thú vị của họ!",
+            "total_episodes": 1000,
+            "current_episode": "Tập 160",
+            "time": "24 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub + Lồng Tiếng",
+            "director": "Saori Den, Makoto Nakata, Yuji Asada",
+            "casts": "Minori Suzuki, Yuka Terasaki, Yoshino Aoyama, Daiki Yamashita",
+            "tmdb": {
+                "id": 220150,
+                "type": "tv",
+                "season": null,
+                "url": "https://www.themoviedb.org/tv/220150"
+            },
+            "imdb": {
+                "id": "tt26692417",
+                "url": "https://www.imdb.com/title/tt26692417/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-6b6161282b1a0e89426a1413b05e3f6a9a1baab9a8b16b5cab5d206fc5a2394f.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-e4b83392be41e728eaae2bc965119dfb45525e4525b5ba74832969c7a82b8850.webp",
+            "poster_url": "https://img.nguonc.com/images/img-51d26c4a531752e9107f353c1492c613c602bdccc0bba8e8e35e7f8794b51b08.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-df2dac2d093b8c6774ea8c9667319ff832cde947a7e446e39c0291689fe4bf9f.webp",
+            "created": "2023-07-18T14:37:01.000000Z",
+            "modified": "2026-12-05T06:19:26.000000Z"
+        },
+        {
+            "name": "Đấu Trường Ảo",
+            "original_name": "Ready Player One",
+            "slug": "dau-truong-ao",
+            "year": "2018",
+            "description": "Phim kể về bối cảnh năm 2044, khi con người có thể trốn tránh thế giới thực ảm đạm bằng việc hòa mình vào không giản ảo mang tên OASIS. Từ đây, xuất hiện anh chàng Wade Watts. Anh đã tới với OASIS và lấy tên cho nhân vật của mình là Parzival. Một ngày nọ, người sáng lập ra Oasis đã thách thức tất cả những người chơi đi tìm Easter Eggs – Trứng phục sinh. Phần thưởng dành cho người chiến thắng là những tài sản vô cùng quý báu mà ông để lại. Wade Watts đã tìm ra được những gợi ý đầu tiên trong cuộc tìm kiếm và bắt đầu hành trình của mình. Tuy nhiên, chàng trai Wade Watts sớm thấy mình bị xoáy sâu vào vòng luẩn quẩn của những bí ẩn, những sự kiện điên rồ giật dây dưới tay tổ chức Innovative Online Industries.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "140 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Steven Spielberg",
+            "casts": "Tye Sheridan, Olivia Cooke, Ben Mendelsohn",
+            "tmdb": {
+                "id": 333339,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/333339"
+            },
+            "imdb": {
+                "id": "tt1677720",
+                "url": "https://www.imdb.com/title/tt1677720/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-e3bb332ea248992dbb817b0eab82dc3eea8232a276538a3afd9ccc85ced72ad6.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-0273301fd918886ccd90c509b69849a83f1819e73aa9e742d282a218676b173d.webp",
+            "poster_url": "https://img.nguonc.com/images/img-21f65ed5d0699ec104d4c81a4abfc1d69908986f56c81ca9815ff9e0f4b4415d.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-21bfbe6e99bcfe0b6987cc493877c80e358aff199f8b48b93d9ed96e60192fe6.webp",
+            "created": "2023-07-02T15:42:57.000000Z",
+            "modified": "2026-12-05T05:11:46.000000Z"
+        },
+        {
+            "name": "Phù Thủy: Khởi Nguyên",
+            "original_name": "Necromancer",
+            "slug": "phu-thuy-khoi-nguyen",
+            "year": "2026",
+            "description": "Lớn lên với nỗi ám ảnh về sự mất tích bí ẩn của người cha, Singha có được năng lực phi thường từ những hình xăm phép thuật sau một biến cố chết người. Dưới sự dẫn dắt của một bậc thầy huyền thuật, cậu phải tận dụng khả năng mới của mình để đối đầu với một chính trị gia tham nhũng sử dụng ma thuật hắc ám và bảo vệ thành phố của mình.",
+            "total_episodes": 10,
+            "current_episode": "Hoàn tất (10/10)",
+            "time": "50 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Piyapan Choopetch",
+            "casts": "Daycha Konalo, Budsarin Wonglelanont, Jirayu Thantrakul, Chatchai Plengpanich",
+            "tmdb": {
+                "id": 311141,
+                "type": "tv",
+                "season": 1,
+                "url": "https://www.themoviedb.org/tv/311141/season/1"
+            },
+            "imdb": {
+                "id": "tt35019253",
+                "url": "https://www.imdb.com/title/tt35019253/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-4a73161ca2850ba1fe6e59b28ed5c9e8e7239511309c922eca1c6c3d6efc103e.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-29dc74f8cfb55f3a91c727952ff6bc4d8e744b4651fb6479f219b87d7b899d9f.webp",
+            "poster_url": "https://img.nguonc.com/images/img-7cc0c97fd211ac3ba42292279003ee52e4a45ab3d98b612b6a272f2ca8d3feb7.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-fb98cfa7ef606cb3676184ddfe8705c173c0ac4c627b16a08aa5d76569f4f8a9.webp",
+            "created": "2026-12-05T03:47:32.000000Z",
+            "modified": "2026-12-05T04:37:32.000000Z"
+        },
+        {
+            "name": "Luyện Khí Mười Vạn Năm",
+            "original_name": "Lian Qi Shi Wan Nian, One Hundred Thousand Years of Qi Training",
+            "slug": "luyen-khi-muoi-van-nam",
+            "year": "2023",
+            "description": "Mười vạn năm trước Thiên Lam Tông vang dội giới tu chân, đệ tử trong tông đều là những đứa con của trời, đánh đâu thắng đó. Chỉ có khai sơn đệ tử Từ Dương vẫn luôn ở Luyện Khí kỳ, để đột phá tu vi sớm ngày phi thăng, Từ Dương bế quan vạn năm. Ai ngờ trong thời gian bế quan giới tu chân đã xuống dốc, Thiên Lam Tông cũng chỉ còn vài ba đệ tử, thấy sắp phải đối mặt với diệt tông, Từ Dương đánh bại cường địch, thề sẽ dẫn dắt Thiên Lam Tông quay về đỉnh cao!",
+            "total_episodes": 420,
+            "current_episode": "Tập 400",
+            "time": null,
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": null,
+            "casts": null,
+            "tmdb": {
+                "id": 220850,
+                "type": "tv",
+                "season": null,
+                "url": "https://www.themoviedb.org/tv/220850"
+            },
+            "imdb": {
+                "id": "tt28210907",
+                "url": "https://www.imdb.com/title/tt28210907/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-4ca1f0ceca1bab317eb1185128db86be2460b4572838a6c4d01dc2321dceaafa.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-54bd723e1e9e447a98e89cab1a36959b86478086e7b87e25ff7723afa21971f2.webp",
+            "poster_url": "",
+            "poster_url_webp": "https://img.nguonc.com/images/img-54bd723e1e9e447a98e89cab1a36959b86478086e7b87e25ff7723afa21971f2.webp",
+            "created": "2023-07-18T14:41:53.000000Z",
+            "modified": "2026-12-05T04:31:06.000000Z"
+        },
+        {
+            "name": "Vạn Giới Độc Tôn",
+            "original_name": "Ten Thousand Worlds, Wan Jie Du Zun",
+            "slug": "van-gioi-doc-ton",
+            "year": "2021",
+            "description": "Nam nhi vô độc bất trượng phu, bá đạo hoành hành thiên hạ phục! Đã tu độc nói, tiện lợi độc hại vạn giới, chém hết nghịch ta người! Đương tiêu dễ một lần nữa trợn mắt kia một khắc, phát hiện chính mình thế nhưng thành Phương gia bị cầm tù tới cửa con rể, càng là tân hôn thê tử tự mình đem hắn đưa vào nhà tù…",
+            "total_episodes": 600,
+            "current_episode": "Tập 506",
+            "time": null,
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": null,
+            "casts": null,
+            "tmdb": {
+                "id": 122612,
+                "type": "tv",
+                "season": null,
+                "url": "https://www.themoviedb.org/tv/122612"
+            },
+            "imdb": {
+                "id": "tt34882755",
+                "url": "https://www.imdb.com/title/tt34882755/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-2e1192a2fb51e6eeb33dac4f3234514f1bf407d6927a39cc01c048b4cfad9b85.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-7cae15b36d17bfcf48fb3cc2d4a85817207b593c9c74530269c1bfa3078bf41f.webp",
+            "poster_url": "https://img.nguonc.com/images/img-f455115f314d75587cc7ce2c8c8c9415146d740ca4b1cc47d7ef23aa237c3d26.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-efda1fe7bcc85c3dea0bc452d70c85c188c7b3d34794bd87ee457672e62b384a.webp",
+            "created": "2023-07-18T14:41:31.000000Z",
+            "modified": "2026-12-05T04:30:51.000000Z"
+        },
+        {
+            "name": "Chiến Binh Ánh Sáng TEO",
+            "original_name": "Ultraman Teo",
+            "slug": "chien-binh-anh-sang-teo",
+            "year": "2026",
+            "description": "Teo, một người ngoài hành tinh cô đơn, đã mất hành tinh quê hương sau khi bị quái vật không gian tấn công. Anh trốn thoát và bắt đầu cuộc sống mới trên Trái đất với cái tên Ibuki. Khi cuộc khủng hoảng từng tàn phá hành tinh quê hương anh xảy ra trên Trái đất, anh đứng lên với khát vọng chiến đấu mạnh mẽ và biến hình thành người khổng lồ ánh sáng màu xanh.",
+            "total_episodes": 28,
+            "current_episode": "Tập 21",
+            "time": "25 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub + Lồng Tiếng",
+            "director": "Takashi Ninomiya",
+            "casts": "Aoi Iwasaki, Amane Kamiya, Noa Nakada",
+            "tmdb": {
+                "id": 308216,
+                "type": "tv",
+                "season": null,
+                "url": "https://www.themoviedb.org/tv/308216"
+            },
+            "imdb": {
+                "id": "tt41846573",
+                "url": "https://www.imdb.com/title/tt41846573/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-e169cdb2d736215f3e202781d0416cc85ce1363724c55c4534138e74b47dc3bd.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-394b1ac01ea560e4a4e5bd2aa29df20a78919ea38dfa1ad23c53245e1ef33c43.webp",
+            "poster_url": "https://img.nguonc.com/images/img-b53d474e841d98ce7bccc44b2fe3aa507779802a4ad8849dd730650f40793d3d.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-be161133d240ecd7946bf18bae1c7794a232d66848742e9049ef70058ab298c8.webp",
+            "created": "2026-07-11T14:27:56.000000Z",
+            "modified": "2026-12-05T03:46:36.000000Z"
+        },
+        {
+            "name": "Vùng Đất Quỷ Dữ",
+            "original_name": "Devils' Crest",
+            "slug": "vung-dat-quy-du-2026-2",
+            "year": "2026",
+            "description": "Yuma Ashihara đã sẵn sàng tận hưởng buổi chơi thử Actual Magic (AM) — VRMMO-RPG fulldive đầu tiên trên thế giới — cùng các bạn học Sawa Ashihara, Kenji Kondo và Minagi Sano. Kế hoạch rất đơn giản: đánh bại boss với đội bốn người, đăng xuất và kết thúc buổi chơi thử an toàn — hay ít nhất, mọi chuyện đáng lẽ phải diễn ra như vậy.",
+            "total_episodes": 12,
+            "current_episode": "Tập 6",
+            "time": "25 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": null,
+            "casts": "Haruka Shiraishi, Konomi Inagaki, Yuya Hirose, Satomi Amano",
+            "tmdb": {
+                "id": 328010,
+                "type": "tv",
+                "season": 1,
+                "url": "https://www.themoviedb.org/tv/328010/season/1"
+            },
+            "imdb": {
+                "id": "tt41054228",
+                "url": "https://www.imdb.com/title/tt41054228/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-7d7a055fe7b60a92ae1382ee42ddc82dc9ce52d34aa4d09893a787828cc3bc50.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-a781b8e2dee5b676ef4c4c6c6f1d82aed5d5b7f16334f709be579bbea62294e3.webp",
+            "poster_url": "https://img.nguonc.com/images/img-cacb000a366857d9c88d7550d68d33af799d6b03d03a7667b5865f87f8934399.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-aaa4048a0b11607277038fdc2163bb0b154115202b149f835ba6c00b37213a0a.webp",
+            "created": "2026-11-07T14:32:35.000000Z",
+            "modified": "2026-12-04T16:13:42.000000Z"
+        },
+        {
+            "name": "Siêu Nhân Tiga",
+            "original_name": "Ultraman Tiga",
+            "slug": "sieu-nhan-tiga",
+            "year": "1996",
+            "description": "Một đội quân công nghệ cao bảo vệ Trái Đất khỏi những quái vật và người ngoài hành tinh độc ác với sự giúp đỡ của một thực thể siêu phàm khổng lồ mang tên Ultraman Tiga.",
+            "total_episodes": 52,
+            "current_episode": "Tập 26",
+            "time": "25 phút/tập",
+            "quality": "HD",
+            "language": "Vietsub + Lồng Tiếng",
+            "director": "Hirochika Muraishi, Kyôta Kawasaki, Tsugumi Kitaura",
+            "casts": "Hiroshi Nagano, Takami Yoshimoto, Mio Takaki, Akitoshi Ohtaki",
+            "tmdb": {
+                "id": 2253,
+                "type": "tv",
+                "season": 1,
+                "url": "https://www.themoviedb.org/tv/2253/season/1"
+            },
+            "imdb": {
+                "id": "tt0182647",
+                "url": "https://www.imdb.com/title/tt0182647/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-60aa0300762c01227c3e4d93cc9b4f052279fd0b61c98dd5ba8b24f2b3dce636.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-4cbda2a39b693806549f5b837a72ca3d3b839edaede8fbf868c1f25099550ecc.webp",
+            "poster_url": "https://img.nguonc.com/images/img-92c06ab0695215cca0e975941afa49dda9be59f5a51895c3959dba247e390b8a.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-4601e61d0838da745f3d690d6a6ab41416db0b83ff243f1ee82f3d3cede92b5b.webp",
+            "created": "2026-10-08T08:49:42.000000Z",
+            "modified": "2026-12-04T11:11:59.000000Z"
+        }
+    ]
+}

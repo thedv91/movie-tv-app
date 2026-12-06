@@ -1,0 +1,316 @@
+{
+    "status": "success",
+    "paginate": {
+        "current_page": 1,
+        "total_page": 1875,
+        "total_items": 18750,
+        "items_per_page": 10
+    },
+    "cat": {
+        "name": "Phim lẻ",
+        "title": "Phim lẻ",
+        "slug": "phim-le"
+    },
+    "items": [
+        {
+            "name": "Là Yêu",
+            "original_name": "I Like / Su-ki-da / Sukida",
+            "slug": "la-yeu",
+            "year": "2006",
+            "description": "Hai người trẻ gặp nhau khi ở tuổi thiếu niên, kết nối lại khi đã trưởng thành, và dù cả hai đã thay đổi rất nhiều, tình yêu của họ vẫn còn nguyên vẹn.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "104 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Hiroshi Ishikawa",
+            "casts": "Aoi Miyazaki, Eita Nagayama, Hidetoshi Nishijima, Hiromi Nagasaku",
+            "tmdb": {
+                "id": 59273,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/59273"
+            },
+            "imdb": {
+                "id": "tt0781511",
+                "url": "https://www.imdb.com/title/tt0781511/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-8d3ad83b2b35dd81f9fa3cc52e9613d9df47c2639e1b3f582980152c3d6c54d7.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-fb4ac7a5859c3f562262cf1c141e2290ae245011220e5c5476f41fbdd821615c.webp",
+            "poster_url": "https://img.nguonc.com/images/img-c91b732d8b3d90fa1d0c32c5ef7d3fdd9df65121bf07db411d2ea57993baecd1.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-bcf3ea17df0a00ffbda87f364c1b97434030b7c478b475f0e7394ac7b84da63b.webp",
+            "created": "2026-12-05T05:42:08.000000Z",
+            "modified": "2026-12-05T06:09:13.000000Z"
+        },
+        {
+            "name": "Đấu Trường Ảo",
+            "original_name": "Ready Player One",
+            "slug": "dau-truong-ao",
+            "year": "2018",
+            "description": "Phim kể về bối cảnh năm 2044, khi con người có thể trốn tránh thế giới thực ảm đạm bằng việc hòa mình vào không giản ảo mang tên OASIS. Từ đây, xuất hiện anh chàng Wade Watts. Anh đã tới với OASIS và lấy tên cho nhân vật của mình là Parzival. Một ngày nọ, người sáng lập ra Oasis đã thách thức tất cả những người chơi đi tìm Easter Eggs – Trứng phục sinh. Phần thưởng dành cho người chiến thắng là những tài sản vô cùng quý báu mà ông để lại. Wade Watts đã tìm ra được những gợi ý đầu tiên trong cuộc tìm kiếm và bắt đầu hành trình của mình. Tuy nhiên, chàng trai Wade Watts sớm thấy mình bị xoáy sâu vào vòng luẩn quẩn của những bí ẩn, những sự kiện điên rồ giật dây dưới tay tổ chức Innovative Online Industries.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "140 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Steven Spielberg",
+            "casts": "Tye Sheridan, Olivia Cooke, Ben Mendelsohn",
+            "tmdb": {
+                "id": 333339,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/333339"
+            },
+            "imdb": {
+                "id": "tt1677720",
+                "url": "https://www.imdb.com/title/tt1677720/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-e3bb332ea248992dbb817b0eab82dc3eea8232a276538a3afd9ccc85ced72ad6.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-0273301fd918886ccd90c509b69849a83f1819e73aa9e742d282a218676b173d.webp",
+            "poster_url": "https://img.nguonc.com/images/img-21f65ed5d0699ec104d4c81a4abfc1d69908986f56c81ca9815ff9e0f4b4415d.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-21bfbe6e99bcfe0b6987cc493877c80e358aff199f8b48b93d9ed96e60192fe6.webp",
+            "created": "2023-07-02T15:42:57.000000Z",
+            "modified": "2026-12-05T05:11:46.000000Z"
+        },
+        {
+            "name": "Súng Rỗng",
+            "original_name": "V",
+            "slug": "sung-rong-2026",
+            "year": "2026",
+            "description": "Vào đầu những năm 1990, thành phố của những khao khát này, từng là một vùng đất cơ hội, đã bị tàn phá bởi tội phạm hoành hành và sự sụp đổ của trật tự. Văn Tử Cường, một người đàn ông lao động tuyệt vọng muốn thay đổi vận mệnh của mình, gặp tiếp viên hàng không Lạc Gia Viên, và cả hai kết hợp với nhau để cướp một khoản tiền lớn. Sự thành công này tiếp thêm ngọn lửa cho sự điên cuồng của Văn Tử Cường, đẩy anh vào một cuộc tranh giành quyền lực sâu sắc hơn với doanh nhân giàu có Trần Huy Hiền. Trong khi đó, cảnh sát đại lục Tề Hồng Cương và cảnh sát Hồng Kông Quan Tố Thần tiếp tục cuộc điều tra về Văn Tử Cường, dẫn đến một chiến dịch chung giữa hai lực lượng cảnh sát, tạo tiền đề cho một cuộc đụng giữa thiện và ác. Phim này là hư cấu.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "160 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Han Yan",
+            "casts": "Chu Nhất Long, Đàn Kiện Thứ, Lương Gia Huy, Vệ Thi Nhã",
+            "tmdb": {
+                "id": 1567937,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1567937"
+            },
+            "imdb": {
+                "id": "tt38775487",
+                "url": "https://www.imdb.com/title/tt38775487/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-d42ec940d4ddb26a0d23c52bcae2e0da44a14c1c3dbce817f3ebfbaf1fea1224.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-18780526087a6881b7ea579f90374d9568457722bc5b696947e9c6b248701fc9.webp",
+            "poster_url": "https://img.nguonc.com/images/img-08ef37db325999ea38f5491c624fdfe5077aa743fb4fc549d4b7f07abf718a93.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-545272aba0c4805e27b3c1719ab49fb79e051f02f0b903a342210e4ca97c960d.webp",
+            "created": "2026-12-04T04:24:06.000000Z",
+            "modified": "2026-12-04T05:11:06.000000Z"
+        },
+        {
+            "name": "Bạn Gái Cuồng Nữ Quyền Của Tôi",
+            "original_name": "My Crazy Feminist Girlfriend",
+            "slug": "ban-gai-cuong-nu-quyen-cua-toi",
+            "year": "2026",
+            "description": "Sau bảy năm, người yêu cũ của anh trở lại như một nhà nữ quyền không khoan nhượng, va chạm trực diện mà không thỏa hiệp \"tình yêu\" hay \"quyền lợi\".",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "99 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Keiichi Kobayashi",
+            "casts": "Mei Nagano, Taisei Kido, Junki Tozuka, Maho Nonami",
+            "tmdb": {
+                "id": 1591961,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1591961"
+            },
+            "imdb": {
+                "id": "tt39107065",
+                "url": "https://www.imdb.com/title/tt39107065/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-98e73b5947bb9c0bebad300a850154999c912f2d317f4c35a20f55b244c66aab.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-fc1973c8db7d9e27a7ba849fd36869cef1a939a971000a06baacab98949c7ea0.webp",
+            "poster_url": "https://img.nguonc.com/images/img-d674d38e2da34b75ebfb3cca35723de5d55da753ff70c6329f0deb723abed9da.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-8f0515ace0452b72f6b942f1b602c28384c05d45fc0b437b98ee62cae0f627ed.webp",
+            "created": "2026-12-04T04:26:04.000000Z",
+            "modified": "2026-12-04T05:08:55.000000Z"
+        },
+        {
+            "name": "Bí Mật",
+            "original_name": "Secrets",
+            "slug": "bi-mat-2026",
+            "year": "2026",
+            "description": "Cuộc sống được gầy dựng lại cẩn thận của một người mẹ đơn thân cùng con gái bị đe dọa khi quá khứ đen tối và đầy bạo lực của cô trỗi dậy, buộc cô phải đối mặt với những vết thương cũ và những sự thật ẩn giấu có thể làm tiêu tan mọi thứ cô đã đấu tranh để giành lấy.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "129 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Ravi Bharwani",
+            "casts": "Sha Ine Febriyanti, Abimana Aryasatya, Shenina Cinnamon, Ruth Marini",
+            "tmdb": {
+                "id": 1616675,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1616675"
+            },
+            "imdb": {
+                "id": "tt39370903",
+                "url": "https://www.imdb.com/title/tt39370903/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-a673599c6aa7565cac79f3e33d08b99d66cbc8c769cccf56f2e96954b558cc65.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-fe3ee401f77df448a048954e1784d906fd39a2e8973a7778ae65af786f698a10.webp",
+            "poster_url": "https://img.nguonc.com/images/img-0f8e29a403a2ace5b65aef71715efb87092c84d41d7861a1782aa1c31526e8b6.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-824beb2e69e1a8a63edc0a1d3c96813765262072023eef26b2d70e20bdf5342d.webp",
+            "created": "2026-12-04T04:29:06.000000Z",
+            "modified": "2026-12-04T05:02:40.000000Z"
+        },
+        {
+            "name": "Phòng Trưng Bày Mờ Ám",
+            "original_name": "The Gallerist",
+            "slug": "phong-trung-bay-mo-am",
+            "year": "2026",
+            "description": "Nỗ lực cứu vãn sự nghiệp, một chủ phòng tranh cơ hội biến xác chết thành nghệ thuật tại Hội chợ Basel Miami, thu hút sự chú ý của cả những người có ảnh hưởng lẫn cảnh sát.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "94 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Cathy Yan",
+            "casts": "Natalie Portman, Jenna Ortega, Sterling K. Brown, Daniel Brühl",
+            "tmdb": {
+                "id": 1379537,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1379537"
+            },
+            "imdb": {
+                "id": "tt34382912",
+                "url": "https://www.imdb.com/title/tt34382912/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-b519d5d428be503e324e557728b36e24ffe9e4e296d804444f25559efd8c6816.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-5a45dea56270e76eb419b1c839d7b0cd01b8d4fa00f28b1c63bc7db1f041d843.webp",
+            "poster_url": "https://img.nguonc.com/images/img-3b4c24d35a5789f559be52e122a6656c6bd8268a612a1d200d31702ee7951a71.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-8c5be2760823d664d0ddec2f15d38eb22dd27c36c4ce775a62f18216d1977402.webp",
+            "created": "2026-12-04T04:24:51.000000Z",
+            "modified": "2026-12-04T05:01:46.000000Z"
+        },
+        {
+            "name": "Tay Trộm Hoàn Hảo",
+            "original_name": "The Thomas Crown Affair",
+            "slug": "tay-trom-hoan-hao",
+            "year": "1999",
+            "description": "Ở thành phố New York, triệu phú trẻ Thomas Crown nổi tiếng vì sự giàu có, lịch lãm, hiểu biết và thói chơi ngông. Anh từng đánh đắm một du thuyền sang trọng hoặc cá cược hàng trăm nghìn USD cho một cú đánh golf chỉ để \"ghi nhớ một buổi sáng thứ bảy đẹp trời\". Chẳng mấy ai biết chính xác Thomas kinh doanh trong lĩnh vực nào, nhưng các nhân viên trong Viện bảo tàng nghệ thuật thành phố thì cho rằng anh sở hữu một công ty kinh doanh bất động sản lớn và là chuyên gia sừng sở trong lĩnh vực mua bán các công ty. Sở dĩ các nhân viên ở Viện bảo tàng nghệ thuật biết rõ Thomas vì anh thường xuyên tới đây để chiêm ngưỡng một bức tranh thuộc trường phái Ấn tượng. Bobby McKinley, người quản lý phòng trưng bày tranh Ấn tượng, ...",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "113 Phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "John McTiernan",
+            "casts": "Pierce Brosnan, Rene Russo, Denis Leary, Ben Gazzara, Frankie Faison",
+            "tmdb": {
+                "id": 913,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/913"
+            },
+            "imdb": {
+                "id": "tt0155267",
+                "url": "https://www.imdb.com/title/tt0155267/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-73f15f46ae271ef15e9f1b7c894747582982546510678d3b281302edf998b4d3.jpg",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-f530007750dd42edfe73f99123b4a7c9e578ff5a5234c11b06f9b42c5a6f02a1.webp",
+            "poster_url": "https://img.nguonc.com/images/img-d7105236613cc735ca45accbd6197d7227a53173eed2b972a836f5acdc141ecf.jpg",
+            "poster_url_webp": "https://img.nguonc.com/images/img-f77a489a2a762098863bfcf5b11260807cdd88baa2f3cb2f9edf05e3b57bf528.webp",
+            "created": "2023-08-07T10:41:46.000000Z",
+            "modified": "2026-12-04T04:42:33.000000Z"
+        },
+        {
+            "name": "Choáng Váng Ngày Giáng Sinh",
+            "original_name": "In a Holidaze",
+            "slug": "choang-vang-ngay-giang-sinh",
+            "year": "2026",
+            "description": "Sau khi mắc một sai lầm lãng mạn vô cùng lớn, một cô gái đôi mươi không có định hướng bỗng thấy mình bị mắc kẹt trong vòng lặp thời gian ngày lễ, buộc phải trải qua lại cùng một mùa Giáng sinh tại nhà gỗ của gia đình cho đến khi cô khám phá ra điều gì thực sự mang lại hạnh phúc cho mình.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "107 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Tiffany Paulsen",
+            "casts": "Maddie Ziegler, Graham Phillips, Rob Lowe, Elias Kacavas",
+            "tmdb": {
+                "id": 1588626,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1588626"
+            },
+            "imdb": {
+                "id": "tt34691287",
+                "url": "https://www.imdb.com/title/tt34691287/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-bf70270b2f8bca61bccbd26c8a53660149cb16a8357dfe6418df1e42b447752b.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-3048ad72ddebe2c52c9faaa4ff8e74f2b5395041f752a8108827f613e63468ad.webp",
+            "poster_url": "https://img.nguonc.com/images/img-f78491c3cbf65b66326efd7f93bd706e7d246dba58957d88929667c44e4bdc4d.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-7be39d6e44eb8e5556a3f372cdec8a4c6671c93cb89d3017af86c695b37545c8.webp",
+            "created": "2026-12-03T07:02:26.000000Z",
+            "modified": "2026-12-03T07:44:11.000000Z"
+        },
+        {
+            "name": "Sát Nhân Nhện Thánh",
+            "original_name": "Holy Spider",
+            "slug": "sat-nhan-nhen-thanh",
+            "year": "2022",
+            "description": "Một nhà báo thâm nhập vào thế giới ngầm tăm tối của thành phố linh thiêng Mashhad ở Iran khi cô điều tra vụ sát hại hàng loạt các lao động tình dục bởi kẻ tự xưng là \"Kẻ sát nhân người nhện\", kẻ tin rằng hắn đang thanh tẩy đường phố khỏi những kẻ tội đồ.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "118 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Ali Abbasi",
+            "casts": "Zar Amir Ebrahimi, Mehdi Bajestani, Arash Ashtiani, Forouzan Jamshidnejad",
+            "tmdb": {
+                "id": 889699,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/889699"
+            },
+            "imdb": {
+                "id": "tt18550140",
+                "url": "https://www.imdb.com/title/tt18550140/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-cc20f47ea1aafacdb2ad8cfedb3f77ede729d18a46aa1ec1460ceaf7a340e8b3.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-7775038e8440f33e841a9bbeb3293969b694f29b1aa269c1e2431960c3a9bd03.webp",
+            "poster_url": "https://img.nguonc.com/images/img-2d1d664cc5198b8a76416b3bc167292f1558e49c5cfa025e2644e384e6ab8c9e.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-9f88eb845097283aed2f8a34065bf03a8543faf8e1325a4d86432e12b41d4f15.webp",
+            "created": "2026-12-03T06:51:51.000000Z",
+            "modified": "2026-12-03T07:20:17.000000Z"
+        },
+        {
+            "name": "Giữ Lấy Cherry",
+            "original_name": "Saving Cherry",
+            "slug": "giu-lay-cherry",
+            "year": "2026",
+            "description": "Quyết tâm giành lại quyền kiểm soát, Cherry dấn thân vào một chuyến đi đường hoang dã cùng các phù dâu và người lập kế hoạch đám cưới của cô với nhiệm vụ đánh mất trinh tiết của mình, trong khi một Jude đầy hối hận cố gắng giành lại cô.",
+            "total_episodes": 1,
+            "current_episode": "FULL",
+            "time": "113 phút",
+            "quality": "HD",
+            "language": "Vietsub",
+            "director": "Ivan Andrew Payawal",
+            "casts": "Barbie Forteza, Mika Salamanca, Mikee Quintos, AC Bonifacio",
+            "tmdb": {
+                "id": 1730388,
+                "type": "movie",
+                "season": null,
+                "url": "https://www.themoviedb.org/movie/1730388"
+            },
+            "imdb": {
+                "id": "tt43714255",
+                "url": "https://www.imdb.com/title/tt43714255/"
+            },
+            "thumb_url": "https://img.nguonc.com/images/img-3dff69b8f659d5ec8e5ce18228184d687176d008b881afda31c4b680c08ed51f.png",
+            "thumb_url_webp": "https://img.nguonc.com/images/img-bde1a923acfa0c5a164ae42421c648f975108e7f0b510a75328ad328aa2efbb6.webp",
+            "poster_url": "https://img.nguonc.com/images/img-46ddc8b7f4d184bd4b7282deeed68fbe2e5376a7999a14c7ce9525f11e5513d3.png",
+            "poster_url_webp": "https://img.nguonc.com/images/img-d1fcfaf2711c1fc78382783eb5ac100e45f002110f7f3579eb8e3015b84e874c.webp",
+            "created": "2026-12-03T04:02:05.000000Z",
+            "modified": "2026-12-03T04:22:12.000000Z"
+        }
+    ]
+}

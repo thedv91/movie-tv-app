@@ -1,0 +1,13 @@
+<resources>
+  <!-- Launch theme: the full-screen splash drawn by the window itself, before any
+       app code runs (ADR 0004 in movie-app). MainActivity swaps to AppTheme in onCreate. -->
+  <style name="Theme.App.Starting" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@drawable/splashscreen</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+
+  <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/background</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+</resources>

@@ -12,8 +12,6 @@ import com.movieapp.tv.domain.Taxon
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-private const val VSMOV_BASE_URL = "https://vsmov.com/api"
-
 private val WHITESPACE = Regex("\\s+")
 
 /**
@@ -21,19 +19,16 @@ private val WHITESPACE = Regex("\\s+")
  * wrappers (`{items, pagination}`, `{movie, episodes}`) and loosely typed values. It
  * has no `home` endpoint.
  */
-fun vsmovSource(http: HttpJson): MovieSource {
-  suspend fun get(path: String, params: QueryParams = emptyMap()) = http.getJson(VSMOV_BASE_URL, path, params)
-  return MovieSource(
-    id = SourceId.VSMOV,
-    search = { params -> vsmovList(get("tim-kiem", params)) },
-    genres = { vsmovCategories(get("the-loai")) },
-    genreMovies = { slug, params -> vsmovList(get("the-loai/$slug", params)) },
-    list = { slug, params -> vsmovList(get("danh-sach/$slug", params)) },
-    countries = { vsmovCategories(get("quoc-gia")) },
-    countryMovies = { slug, params -> vsmovList(get("quoc-gia/$slug", params)) },
-    detail = { slug -> vsmovDetail(get("phim/$slug")) },
-  )
-}
+fun vsmovSource(api: SourceApi): MovieSource = MovieSource(
+  id = SourceId.VSMOV,
+  search = { params -> vsmovList(api.get("tim-kiem", params)) },
+  genres = { vsmovCategories(api.get("the-loai")) },
+  genreMovies = { slug, params -> vsmovList(api.get("the-loai/$slug", params)) },
+  list = { slug, params -> vsmovList(api.get("danh-sach/$slug", params)) },
+  countries = { vsmovCategories(api.get("quoc-gia")) },
+  countryMovies = { slug, params -> vsmovList(api.get("quoc-gia/$slug", params)) },
+  detail = { slug -> vsmovDetail(api.get("phim/$slug")) },
+)
 
 internal fun vsmovList(payload: JsonElement): PagedMovies {
   val root = payload.obj()

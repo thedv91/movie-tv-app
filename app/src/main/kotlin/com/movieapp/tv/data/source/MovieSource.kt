@@ -26,13 +26,19 @@ class MovieSource(
 )
 
 /**
- * Fallback order behind whichever source the viewer picked. The player can only
- * attach to a direct HLS stream: KKPhim exposes one, VSMov's is derived from its embed
- * url, and NguonC serves embed pages only, so it stays out of the chain while
+ * Every source the app knows, in fallback order behind whichever source the viewer picked,
+ * each with its API base urls (primary first, then mirrors; see [SourceApi]). Adding a source
+ * takes an entry here, a [SourceId] entry and its adapter file.
+ *
+ * The player can only attach to a direct HLS stream: KKPhim exposes one, VSMov's is derived
+ * from its embed url, and NguonC serves embed pages only, so it stays out of the chain while
  * [SourceId.NGUONC] is not enabled.
  */
-fun movieSources(http: HttpJson): List<MovieSource> =
-  listOf(kkphimSource(http), vsmovSource(http), nguoncSource(http)).filter { it.id.enabled }
+fun movieSources(http: HttpJson): List<MovieSource> = listOf(
+  kkphimSource(SourceApi(http, "https://phimapi.com/v1/api")),
+  vsmovSource(SourceApi(http, "https://vsmov.com/api")),
+  nguoncSource(SourceApi(http, "https://phim.nguonc.com/api", "https://nguonc.com/api")),
+).filter { it.id.enabled }
 
 /** The chain with the viewer's preferred source moved to the front. */
 fun List<MovieSource>.ledBy(preferred: SourceId): List<MovieSource> =

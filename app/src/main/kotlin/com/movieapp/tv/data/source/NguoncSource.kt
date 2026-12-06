@@ -13,8 +13,6 @@ import java.text.Normalizer
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-private const val NGUONC_BASE_URL = "https://phim.nguonc.com/api"
-
 private const val GROUP_GENRE = "Thể loại"
 private const val GROUP_COUNTRY = "Quốc gia"
 private const val GROUP_YEAR = "Năm"
@@ -30,17 +28,14 @@ private val NON_SLUG_CHARS = Regex("[^a-z0-9]+")
  * NguonC has its own schema, no taxonomy-list or home endpoint, and absolute image
  * urls. It publishes embed pages only, so its titles browse but never play.
  */
-fun nguoncSource(http: HttpJson): MovieSource {
-  suspend fun get(path: String, params: QueryParams = emptyMap()) = http.getJson(NGUONC_BASE_URL, path, params)
-  return MovieSource(
-    id = SourceId.NGUONC,
-    search = { params -> nguoncList(get("films/search", params)) },
-    genreMovies = { slug, params -> nguoncList(get("films/the-loai/$slug", params)) },
-    list = { slug, params -> nguoncList(get("films/danh-sach/$slug", params)) },
-    countryMovies = { slug, params -> nguoncList(get("films/quoc-gia/$slug", params)) },
-    detail = { slug -> get("film/$slug").obj()?.obj("movie")?.let { nguoncMovie(it, withEpisodes = true) } },
-  )
-}
+fun nguoncSource(api: SourceApi): MovieSource = MovieSource(
+  id = SourceId.NGUONC,
+  search = { params -> nguoncList(api.get("films/search", params)) },
+  genreMovies = { slug, params -> nguoncList(api.get("films/the-loai/$slug", params)) },
+  list = { slug, params -> nguoncList(api.get("films/danh-sach/$slug", params)) },
+  countryMovies = { slug, params -> nguoncList(api.get("films/quoc-gia/$slug", params)) },
+  detail = { slug -> api.get("film/$slug").obj()?.obj("movie")?.let { nguoncMovie(it, withEpisodes = true) } },
+)
 
 internal fun nguoncList(payload: JsonElement): PagedMovies {
   val root = payload.obj()

@@ -12,8 +12,6 @@ import com.movieapp.tv.domain.Taxon
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-private const val KKPHIM_BASE_URL = "https://phimapi.com/v1/api"
-
 /** KKPhim's image paths already carry `uploads/movies/...`, so this prefix stops at the host. */
 private const val KKPHIM_CDN_IMAGE = "https://phimimg.com/"
 
@@ -22,20 +20,17 @@ private const val KKPHIM_CDN_IMAGE = "https://phimimg.com/"
  * meaning of `thumb_url`/`poster_url` and the `ongoing` status spelling are its only
  * divergences.
  */
-fun kkphimSource(http: HttpJson): MovieSource {
-  suspend fun get(path: String, params: QueryParams = emptyMap()) = http.getJson(KKPHIM_BASE_URL, path, params)
-  return MovieSource(
-    id = SourceId.KKPHIM,
-    search = { params -> kkphimList(get("tim-kiem", params)) },
-    genres = { kkphimCategories(get("the-loai")) },
-    genreMovies = { slug, params -> kkphimList(get("the-loai/$slug", params)) },
-    list = { slug, params -> kkphimList(get("danh-sach/$slug", params)) },
-    home = { kkphimList(get("home")) },
-    countries = { kkphimCategories(get("quoc-gia")) },
-    countryMovies = { slug, params -> kkphimList(get("quoc-gia/$slug", params)) },
-    detail = { slug -> get("phim/$slug").obj()?.obj("data")?.obj("item")?.let(::kkphimMovie) },
-  )
-}
+fun kkphimSource(api: SourceApi): MovieSource = MovieSource(
+  id = SourceId.KKPHIM,
+  search = { params -> kkphimList(api.get("tim-kiem", params)) },
+  genres = { kkphimCategories(api.get("the-loai")) },
+  genreMovies = { slug, params -> kkphimList(api.get("the-loai/$slug", params)) },
+  list = { slug, params -> kkphimList(api.get("danh-sach/$slug", params)) },
+  home = { kkphimList(api.get("home")) },
+  countries = { kkphimCategories(api.get("quoc-gia")) },
+  countryMovies = { slug, params -> kkphimList(api.get("quoc-gia/$slug", params)) },
+  detail = { slug -> api.get("phim/$slug").obj()?.obj("data")?.obj("item")?.let(::kkphimMovie) },
+)
 
 internal fun kkphimList(payload: JsonElement): PagedMovies {
   val data = payload.obj()?.obj("data")

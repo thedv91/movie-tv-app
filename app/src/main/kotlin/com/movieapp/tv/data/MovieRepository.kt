@@ -11,9 +11,12 @@ import com.movieapp.tv.data.source.fromSources
 import com.movieapp.tv.data.source.isVsmovEmbed
 import com.movieapp.tv.data.source.ledBy
 import com.movieapp.tv.data.subtitle.parseSubtitleCues
+import com.movieapp.tv.data.trending.ChartPosition
+import com.movieapp.tv.data.trending.RankedMovie
 import com.movieapp.tv.data.trending.TRENDING_FEED_URL
 import com.movieapp.tv.data.trending.TrendingCategory
 import com.movieapp.tv.data.trending.parseTrendingFeed
+import com.movieapp.tv.data.trending.positionsBySlug
 import com.movieapp.tv.data.trending.resolveOn
 import com.movieapp.tv.domain.Category
 import com.movieapp.tv.domain.Movie
@@ -26,6 +29,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 
 private const val MINUTE_MS = 60_000L
 
@@ -76,18 +81,24 @@ class MovieRepository(
    * source. A title no source can serve is left out of the row; a row left with no title
    * fails, so the screen offers a retry instead of hiding it.
    */
-  fun trending(category: TrendingCategory, lead: SourceId): Query<List<Movie>> =
-    Query("trending:${category.name}:${lead.id}", 30 * MINUTE_MS, ListSerializer(Movie.serializer())) {
+  fun trending(category: TrendingCategory, lead: SourceId): Query<List<RankedMovie>> =
+    // A disk entry written before ranks were stored no longer decodes, so the cache refetches it.
+    Query("trending:${category.name}:${lead.id}", 30 * MINUTE_MS, ListSerializer(RankedMovie.serializer())) {
       val chain = sources.ledBy(lead)
       val entries = cache.get(trendingFeedQuery).items.filter { it.category == category }.sortedBy { it.rank }
-      val movies = coroutineScope {
-        entries.map { entry -> async { entry.resolveOn(chain) } }.awaitAll().filterNotNull()
+      val ranked = coroutineScope {
+        entries.map { entry ->
+          // The row is persisted for cold starts and draws cards only; episode lists would bloat
+          // the disk entry, and the detail screen loads its own copy.
+          async { entry.resolveOn(chain)?.let { RankedMovie(entry.rank, it.copy(episodes = null)) } }
+        }.awaitAll().filterNotNull()
       }
-      if (movies.isEmpty()) throw NoSuchElementException("No trending title could be opened")
-      // The row is persisted for cold starts and draws cards only; episode lists would bloat
-      // the disk entry, and the detail screen loads its own copy.
-      movies.map { it.copy(episodes = null) }
+      if (ranked.isEmpty()) throw NoSuchElementException("No trending title could be opened")
+      ranked
     }
+
+  /** Chart positions by slug, for the rank badge on any card. Built from the feed alone, so a badge costs no detail request. */
+  fun chartPositions(): Query<Map<String, ChartPosition>> = chartPositionsQuery
 
   /** Called when a card gains focus, so the detail screen opens from cache. */
   fun prefetchMovie(slug: String, lead: SourceId) = cache.prefetch(movieQuery(slug, lead))
@@ -135,6 +146,11 @@ class MovieRepository(
 
   /** Shared by both trending rows, so the feed is downloaded once. */
   private val trendingFeedQuery = Query("trendingFeed", 30 * MINUTE_MS) { parseTrendingFeed(http.getText(TRENDING_FEED_URL)) }
+
+  private val chartPositionsQuery =
+    Query("chartPositions", 30 * MINUTE_MS, MapSerializer(String.serializer(), ChartPosition.serializer())) {
+      cache.get(trendingFeedQuery).positionsBySlug()
+    }
 
   private fun featuredQuery(lead: SourceId) =
     Query("featured:${lead.id}", 5 * MINUTE_MS, ListSerializer(Movie.serializer())) {

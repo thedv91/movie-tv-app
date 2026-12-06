@@ -13,6 +13,9 @@ val Accent = Color(0xFFFCC01B)
 /** Text on the brand yellow; white on it is unreadable. */
 val AccentForeground = Color(0xFF141414)
 
+/** Accent-tinted text on a translucent accent fill (chart badges, active filter chips). */
+val AccentText = Color(0xFFFCD34D)
+
 val Background = Color(0xFF08080A)
 val Surface = Color(0xFF18181B)
 val SurfaceSecondary = Color(0xFF232327)

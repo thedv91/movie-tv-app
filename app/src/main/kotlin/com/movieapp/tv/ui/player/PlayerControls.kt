@@ -22,14 +22,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,20 +41,29 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
+import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.movieapp.tv.ui.theme.Accent
+import com.movieapp.tv.ui.theme.Muted
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.delay
 
 /** How often the visible bar reads the clock; time itself is never held in Compose state. */
 private const val CLOCK_POLL_MS = 500L
-private const val THUMB_SIZE = 18
-private const val BUBBLE_WIDTH = 132
+private const val THUMB_SIZE = 22
+private const val BUBBLE_WIDTH = 120
+private val PillShape = RoundedCornerShape(8.dp)
 
 /** Focus targets of the control bar, so the screen can put focus back where it belongs. */
 class ControlFocus {
@@ -68,9 +75,9 @@ class ControlFocus {
 }
 
 /**
- * Title on top, seek bar and buttons at the bottom, faded in and out. Hidden buttons
- * leave the focus tree; the seek bar stays in it as the resting focus so remote keys
- * always reach the player.
+ * Title and the wall clock on top, seek bar and buttons at the bottom, faded in and out.
+ * Hidden buttons leave the focus tree; the seek bar stays in it as the resting focus so
+ * remote keys always reach the player.
  */
 @Composable
 fun ControlsOverlay(
@@ -90,28 +97,38 @@ fun ControlsOverlay(
   onOpenEpisodes: (() -> Unit)?,
   onOpenSpeed: () -> Unit,
   onOpenSubtitles: (() -> Unit)?,
+  /** "2/16" on the episodes button. */
+  episodePosition: String?,
+  subtitleLabel: String?,
+  nextEpisodeLabel: String?,
 ) {
   val alpha by animateFloatAsState(if (visible) 1f else 0f, tween(200), label = "controls")
   val buttonModifier = Modifier
     .focusProperties { canFocus = visible }
     .onFocusChanged { onButtonFocused(it.hasFocus) }
+  // Only the leaf composables below read it, so a poll tick redraws the times and the bar, not the buttons.
+  val snapshot = rememberClockSnapshot(visible, clock)
   Column(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }, verticalArrangement = Arrangement.SpaceBetween) {
-    Column(
+    Row(
       Modifier.fillMaxWidth()
-        .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.85f), Color.Transparent)))
-        .padding(start = 48.dp, end = 48.dp, top = 40.dp, bottom = 96.dp),
+        .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)))
+        .padding(start = 48.dp, end = 48.dp, top = 26.dp, bottom = 72.dp),
+      verticalAlignment = Alignment.Top,
     ) {
-      Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      if (!subtitle.isNullOrEmpty()) Text(subtitle, color = Color.White.copy(alpha = 0.7f), fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (!subtitle.isNullOrEmpty()) Text(subtitle, color = Color(0xFFD4D4D8), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+      WallClock(snapshot, speed)
     }
     Column(
       Modifier.fillMaxWidth()
         .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.9f))))
-        .padding(start = 48.dp, end = 48.dp, top = 96.dp, bottom = 24.dp),
+        .padding(start = 48.dp, end = 48.dp, top = 96.dp, bottom = 26.dp),
+      verticalArrangement = Arrangement.spacedBy(11.dp),
     ) {
       SeekBar(
-        visible = visible,
-        clock = clock,
+        snapshot = snapshot,
         seekIndicator = seekIndicator,
         modifier = Modifier
           .focusRequester(focus.seekBar)
@@ -119,23 +136,96 @@ fun ControlsOverlay(
           .focusProperties { down = focus.playPause }
           .onFocusChanged { onSeekBarFocused(it.isFocused) },
       )
-      Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Row {
-          ControlIconButton(
-            if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-            if (isPlaying) "Tạm dừng" else "Phát",
-            onPlayPause,
-            buttonModifier.focusRequester(focus.playPause),
-          )
-          ControlIconButton(Icons.Filled.SkipPrevious, "Phát lại từ đầu", onRestart, buttonModifier)
-          if (onNextEpisode != null) ControlIconButton(Icons.Filled.SkipNext, "Tập tiếp theo", onNextEpisode, buttonModifier)
-        }
-        Row {
-          if (onOpenEpisodes != null) ControlIconButton(Icons.Filled.PhotoLibrary, "Danh sách tập", onOpenEpisodes, buttonModifier.focusRequester(focus.episodes))
-          if (onOpenSubtitles != null) ControlIconButton(Icons.Filled.Subtitles, "Phụ đề", onOpenSubtitles, buttonModifier.focusRequester(focus.subtitles))
-          ControlIconButton(Icons.Filled.Speed, if (speed == 1f) "Tốc độ" else "Tốc độ ${speedLabel(speed)}×", onOpenSpeed, buttonModifier.focusRequester(focus.speed))
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        PlaybackTimes(snapshot, seekIndicator, Modifier.weight(1f))
+        ControlPill(
+          onClick = onPlayPause,
+          modifier = buttonModifier.focusRequester(focus.playPause),
+          icon = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+          iconDescription = if (isPlaying) "Tạm dừng" else "Phát",
+        )
+        ControlPill(onClick = onRestart, modifier = buttonModifier, icon = Icons.Filled.Replay, iconDescription = "Phát lại từ đầu")
+        if (onOpenEpisodes != null) ControlPill(onClick = onOpenEpisodes, modifier = buttonModifier.focusRequester(focus.episodes), label = "Tập", value = episodePosition)
+        if (onOpenSubtitles != null) ControlPill(onClick = onOpenSubtitles, modifier = buttonModifier.focusRequester(focus.subtitles), label = "Phụ đề", value = subtitleLabel)
+        ControlPill(onClick = onOpenSpeed, modifier = buttonModifier.focusRequester(focus.speed), label = "Tốc độ", value = "${speedLabel(speed)}×")
+        if (onNextEpisode != null) {
+          ControlPill(onClick = onNextEpisode, modifier = buttonModifier, value = nextEpisodeLabel ?: "Tập tiếp theo", trailingIcon = Icons.Filled.SkipNext)
         }
       }
+    }
+  }
+}
+
+/** Polls the player while the controls show; time itself is never held in Compose state otherwise. */
+@Composable
+private fun rememberClockSnapshot(visible: Boolean, clock: () -> PlaybackClock): State<PlaybackClock> {
+  val snapshot = remember { mutableStateOf(PlaybackClock(0.0, 0.0, 0.0)) }
+  LaunchedEffect(visible) {
+    while (visible) {
+      snapshot.value = clock()
+      delay(CLOCK_POLL_MS)
+    }
+  }
+  return snapshot
+}
+
+private val ClockFormat = DateTimeFormatter.ofPattern("HH:mm")
+
+@Composable
+private fun WallClock(snapshot: State<PlaybackClock>, speed: Float) {
+  Text(wallClockLabel(snapshot.value, speed), color = Color(0xFFE4E4E7), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+}
+
+/** "0:30 / 1:09:06", showing the pending target while a seek is in flight. */
+@Composable
+private fun PlaybackTimes(snapshot: State<PlaybackClock>, seekIndicator: SeekIndicator?, modifier: Modifier) {
+  Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Text(formatTime(seekIndicator?.targetSeconds ?: snapshot.value.currentSeconds), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+    Text("/ ${formatTime(snapshot.value.durationSeconds)}", color = Muted, fontSize = 11.sp)
+  }
+}
+
+/** "21:42 · xong lúc 22:00": the time now, and when the episode ends at the current speed. */
+private fun wallClockLabel(snapshot: PlaybackClock, speed: Float): String {
+  val now = LocalTime.now()
+  val remaining = snapshot.durationSeconds - snapshot.currentSeconds
+  if (snapshot.durationSeconds <= 0 || remaining <= 0) return now.format(ClockFormat)
+  val endsAt = now.plusSeconds((remaining / speed).toLong())
+  return "${now.format(ClockFormat)} · xong lúc ${endsAt.format(ClockFormat)}"
+}
+
+/** A control button: an icon, a muted label with its value ("Tốc độ 1×"), or both. */
+@Composable
+private fun ControlPill(
+  onClick: () -> Unit,
+  modifier: Modifier,
+  icon: ImageVector? = null,
+  iconDescription: String? = null,
+  label: String? = null,
+  value: String? = null,
+  trailingIcon: ImageVector? = null,
+) {
+  Surface(
+    onClick = onClick,
+    modifier = modifier.height(30.dp),
+    shape = ClickableSurfaceDefaults.shape(PillShape),
+    colors = ClickableSurfaceDefaults.colors(
+      containerColor = Color.White.copy(alpha = 0.12f),
+      contentColor = Color.White,
+      focusedContainerColor = Color.White,
+      focusedContentColor = Color.Black,
+    ),
+    scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+  ) {
+    Row(
+      Modifier.height(30.dp).padding(horizontal = if (label == null && value == null) 9.dp else 11.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+      if (icon != null) Icon(icon, contentDescription = iconDescription, modifier = Modifier.size(16.dp))
+      if (label != null) Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = LocalContentColor.current.copy(alpha = 0.7f))
+      if (value != null) Text(value, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+      if (trailingIcon != null) Icon(trailingIcon, contentDescription = null, modifier = Modifier.size(14.dp))
     }
   }
 }
@@ -144,19 +234,13 @@ data class PlaybackClock(val currentSeconds: Double, val bufferedSeconds: Double
 
 /** Presentation only: shows live time, or the pending target while a seek gesture is in flight. */
 @Composable
-private fun SeekBar(visible: Boolean, clock: () -> PlaybackClock, seekIndicator: SeekIndicator?, modifier: Modifier) {
+private fun SeekBar(snapshot: State<PlaybackClock>, seekIndicator: SeekIndicator?, modifier: Modifier) {
   var focused by remember { mutableStateOf(false) }
-  var snapshot by remember { mutableStateOf(PlaybackClock(0.0, 0.0, 0.0)) }
-  LaunchedEffect(visible) {
-    while (visible) {
-      snapshot = clock()
-      delay(CLOCK_POLL_MS)
-    }
-  }
-  val total = snapshot.durationSeconds
-  val shown = seekIndicator?.targetSeconds ?: snapshot.currentSeconds
+  val clock = snapshot.value
+  val total = clock.durationSeconds
+  val shown = seekIndicator?.targetSeconds ?: clock.currentSeconds
   val played = ratio(shown, total)
-  val buffered = ratio(snapshot.bufferedSeconds, total)
+  val buffered = ratio(clock.bufferedSeconds, total)
 
   Column(
     modifier
@@ -167,41 +251,34 @@ private fun SeekBar(visible: Boolean, clock: () -> PlaybackClock, seekIndicator:
     BoxWithConstraints(Modifier.fillMaxWidth()) {
       val trackWidth = maxWidth
       val thumbX = trackWidth * played
-      Box(Modifier.fillMaxWidth().height(48.dp)) {
+      Box(Modifier.fillMaxWidth().height(26.dp)) {
         if (seekIndicator != null) {
           val bubbleX = (thumbX - (BUBBLE_WIDTH / 2).dp).coerceIn(0.dp, (trackWidth - BUBBLE_WIDTH.dp).coerceAtLeast(0.dp))
+          val offset = seekIndicator.offsetSeconds
+          val change = if (offset == 0) "" else " · ${if (offset > 0) "+" else "−"}${formatTime(kotlin.math.abs(offset).toDouble())}"
           Box(
-            Modifier.offset(x = bubbleX).width(BUBBLE_WIDTH.dp).background(Color.White, RoundedCornerShape(6.dp)).padding(vertical = 4.dp),
+            Modifier.offset(x = bubbleX).width(BUBBLE_WIDTH.dp).background(Color.White, RoundedCornerShape(5.dp)).padding(vertical = 3.dp),
             contentAlignment = Alignment.Center,
           ) {
-            Text(formatTime(seekIndicator.targetSeconds), color = Color.Black, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(formatTime(seekIndicator.targetSeconds) + change, color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.Bold)
           }
         }
       }
     }
     BoxWithConstraints(Modifier.fillMaxWidth().height(20.dp), contentAlignment = Alignment.CenterStart) {
       val thumbX = maxWidth * played
-      Box(Modifier.fillMaxWidth().height(if (focused) 6.dp else 4.dp).background(Color.White.copy(alpha = 0.25f), CircleShape)) {
-        Box(Modifier.fillMaxWidth(buffered).height(if (focused) 6.dp else 4.dp).background(Color.White.copy(alpha = 0.4f), CircleShape))
-        Box(Modifier.fillMaxWidth(played).height(if (focused) 6.dp else 4.dp).background(Accent, CircleShape))
+      Box(Modifier.fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.25f), CircleShape)) {
+        Box(Modifier.fillMaxWidth(buffered).height(4.dp).background(Color.White.copy(alpha = 0.45f), CircleShape))
+        Box(Modifier.fillMaxWidth(played).height(4.dp).background(Accent, CircleShape))
       }
       if (focused || seekIndicator != null) {
         Box(
           Modifier.offset(x = thumbX - (THUMB_SIZE / 2).dp).size(THUMB_SIZE.dp)
-            .background(Accent, CircleShape)
-            .border(BorderStroke(3.dp, Color.White), CircleShape),
+            .border(BorderStroke(3.dp, Color.White.copy(alpha = 0.35f)), CircleShape)
+            .padding(3.dp)
+            .background(Color.White, CircleShape),
         )
       }
-    }
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-      Row {
-        Text(formatTime(shown), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-        if (seekIndicator != null && seekIndicator.offsetSeconds != 0) {
-          val sign = if (seekIndicator.offsetSeconds > 0) "+" else "−"
-          Text("  $sign${formatTime(kotlin.math.abs(seekIndicator.offsetSeconds).toDouble())}", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
-        }
-      }
-      Text("−${formatTime(maxOf(0.0, total - shown))}", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
     }
   }
 }

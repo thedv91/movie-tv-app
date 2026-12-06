@@ -44,9 +44,8 @@ class MainActivity : ComponentActivity() {
   }
 }
 
-/** `movieapp://profile` and `movieapp://search` open those screens on top of Home, as expo-router's links did. */
+/** `movieapp://search` and `movieapp://filter` open those screens on top of Home, as expo-router's links did. */
 private fun routeFor(intent: Intent?): NavKey? = when (intent?.data?.host) {
-  "profile" -> ProfileRoute
   "search" -> SearchRoute
   "filter" -> FilterRoute
   else -> null

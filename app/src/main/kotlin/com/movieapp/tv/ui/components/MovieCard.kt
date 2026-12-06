@@ -63,10 +63,11 @@ private val SingleColor = Color(0xD9E11D48)
 private val SeriesColor = Color(0xD90284C7)
 
 /**
- * Portrait card. At rest it draws only the artwork and the viewer's progress; the badges,
- * episode label and title are composed only while the card holds focus, because laying out
- * that text dominates a card's cost on TV hardware. The detail prefetch has its own gate,
- * [PREFETCH_DWELL_MS].
+ * Portrait card. At rest it draws only the artwork, the viewer's progress and, for a title in
+ * the weekly chart, its [chartRank]; the other badges, episode label and title are composed
+ * only while the card holds focus, because laying out that text dominates a card's cost on TV
+ * hardware. The rank stays at rest because the chart holds twenty titles, so few cards on a
+ * screen carry one. The detail prefetch has its own gate, [PREFETCH_DWELL_MS].
  */
 @Composable
 fun MovieCard(
@@ -79,6 +80,7 @@ fun MovieCard(
   modifier: Modifier = Modifier,
   width: Dp = 160.dp,
   imageHeight: Dp = 240.dp,
+  chartRank: Int? = null,
 ) {
   var focused by remember { mutableStateOf(false) }
   val currentOnDwell by rememberUpdatedState(onDwell)
@@ -108,8 +110,10 @@ fun MovieCard(
           modifier = Modifier.fillMaxSize(),
         )
         if (focused) {
-          CardBadges(movie, Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp))
+          CardBadges(movie, chartRank, Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp))
           CardCaption(movie, hasProgress = progress != null, modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.55f))
+        } else if (chartRank != null) {
+          RankBadge(chartRank, Modifier.align(Alignment.TopStart).padding(6.dp))
         }
       }
       if (progress != null) ProgressLine(progress, 3.dp, Modifier.fillMaxWidth())
@@ -118,9 +122,10 @@ fun MovieCard(
 }
 
 @Composable
-private fun CardBadges(movie: Movie, modifier: Modifier) {
+private fun CardBadges(movie: Movie, chartRank: Int?, modifier: Modifier) {
   val rating = movie.tmdbRating
   Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+    if (chartRank != null) RankBadge(chartRank)
     if (movie.quality.isNotEmpty()) Badge(movie.quality.uppercase(), Accent, AccentForeground)
     if (movie.language.isNotEmpty()) Badge(movie.language, Color.Black.copy(alpha = 0.7f), Color.White, Modifier.widthIn(max = 64.dp))
     if (rating != null && rating > 0) {
@@ -160,6 +165,17 @@ private fun CardCaption(movie: Movie, hasProgress: Boolean, modifier: Modifier) 
     Badge(label, labelColor, Color.White)
     Text(movie.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
   }
+}
+
+@Composable
+private fun RankBadge(rank: Int, modifier: Modifier = Modifier) {
+  Text(
+    "#$rank",
+    modifier = modifier.background(Accent, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+    color = AccentForeground,
+    fontSize = 11.sp,
+    fontWeight = FontWeight.ExtraBold,
+  )
 }
 
 @Composable

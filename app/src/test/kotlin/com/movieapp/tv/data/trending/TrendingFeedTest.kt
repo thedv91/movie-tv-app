@@ -88,6 +88,14 @@ class TrendingFeedTest {
   }
 
   @Test
+  fun mapsEverySourcesSlugToTheTitlesPlaceAndSkipsTitlesNoSourceCarries() {
+    assertEquals(
+      mapOf("the-body" to ChartPosition(TrendingCategory.TV, 7), "the-xac" to ChartPosition(TrendingCategory.TV, 7)),
+      feed.positionsBySlug(),
+    )
+  }
+
+  @Test
   fun isNullWhenNoSourceCanServeTheTitle() = runTest {
     assertNull(feed.items[0].resolveOn(listOf(source(SourceId.KKPHIM, ::movie))))
     assertNull(theBody.resolveOn(listOf(source(SourceId.KKPHIM) { throw IOException("down") }, source(SourceId.NGUONC, ::movie))))

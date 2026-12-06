@@ -78,9 +78,12 @@ fun ContentRow(
   modifier: Modifier = Modifier,
   isError: Boolean = false,
   onRetry: (() -> Unit)? = null,
+  cardWidth: Dp = 160.dp,
+  cardHeight: Dp = 240.dp,
+  leftExits: Boolean = false,
 ) {
   if (isLoading) {
-    SkeletonRow(modifier)
+    SkeletonRow(modifier, cardWidth, cardHeight)
     return
   }
   if (isError) {
@@ -99,8 +102,8 @@ fun ContentRow(
   Column(modifier.padding(bottom = 32.dp)) {
     RowHeading(title)
     LazyRow(
-      state = rememberLazyListState(prefetchStrategy = LazyListPrefetchStrategy(nestedPrefetchItemCount = PREFETCHED_CARDS_PER_ROW)),
-      modifier = Modifier.trapHorizontalFocus().focusRestorer(),
+      state = rememberCardRowState(),
+      modifier = Modifier.trapHorizontalFocus(leftExits).focusRestorer(),
       contentPadding = PaddingValues(16.dp),
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -112,14 +115,23 @@ fun ContentRow(
           onDwell = { actions.dwell(movie) },
           focusMemory = focusMemory,
           focusKey = "$rowKey:${movie.id}",
+          width = cardWidth,
+          imageHeight = cardHeight,
+          chartRank = actions.chartPosition(movie)?.rank,
         )
       }
     }
   }
 }
 
+/** A card row's scroll state, composing enough cards ahead while the column above it prefetches the row. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun PreloadCardImages(items: List<Movie>) {
+internal fun rememberCardRowState() =
+  rememberLazyListState(prefetchStrategy = LazyListPrefetchStrategy(nestedPrefetchItemCount = PREFETCHED_CARDS_PER_ROW))
+
+@Composable
+internal fun PreloadCardImages(items: List<Movie>) {
   val context = LocalContext.current
   LaunchedEffect(items) { preloadCardImages(context, items, PRELOADED_CARD_IMAGES) }
 }
@@ -138,12 +150,13 @@ fun SkeletonCard(modifier: Modifier = Modifier, width: Dp = 180.dp, height: Dp =
   Box(modifier.size(width = width, height = height).background(Surface, RoundedCornerShape(8.dp)))
 }
 
+/** Sized like the row it stands in for, so the column below does not move when the cards arrive. */
 @Composable
-fun SkeletonRow(modifier: Modifier = Modifier) {
+fun SkeletonRow(modifier: Modifier = Modifier, cardWidth: Dp = 180.dp, cardHeight: Dp = 270.dp) {
   Column(modifier.padding(bottom = 32.dp)) {
     Box(Modifier.padding(start = 16.dp, bottom = 16.dp).size(width = 192.dp, height = 20.dp).background(Surface, RoundedCornerShape(4.dp)))
     Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-      repeat(5) { SkeletonCard() }
+      repeat(5) { SkeletonCard(width = cardWidth, height = cardHeight) }
     }
   }
 }

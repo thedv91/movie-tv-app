@@ -53,10 +53,15 @@ fun FocusRequester.requestFocusIfAttached() {
   }
 }
 
-/** Left and Right stop at either end of a row instead of jumping to a card in a neighbouring row. */
-fun Modifier.trapHorizontalFocus(): Modifier = focusProperties {
+/**
+ * Left and Right stop at either end of a row instead of jumping to a card in a neighbouring row.
+ * With [leftExits], Left at the start of the row leaves it, so it reaches the navigation rail
+ * that sits left of every row on a top-level screen.
+ */
+fun Modifier.trapHorizontalFocus(leftExits: Boolean = false): Modifier = focusProperties {
   onExit = {
-    if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange()
+    val direction = requestedFocusDirection
+    if (direction == FocusDirection.Right || (direction == FocusDirection.Left && !leftExits)) cancelFocusChange()
   }
 }
 
@@ -72,9 +77,14 @@ class FocusMemory(private val key: MutableState<String?>) {
   }
 }
 
+/**
+ * [resetKey] forgets the remembered item when it changes. Pass the lead source on a screen
+ * whose items reload with it: a remembered key would otherwise take focus back from the rail
+ * as soon as a reloaded card with the same id composes, since sources share ids.
+ */
 @Composable
-fun rememberFocusMemory(initial: String? = null): FocusMemory {
-  val state = rememberSaveable { mutableStateOf(initial) }
+fun rememberFocusMemory(initial: String? = null, resetKey: Any? = null): FocusMemory {
+  val state = rememberSaveable(resetKey) { mutableStateOf(initial) }
   return remember(state) { FocusMemory(state) }
 }
 

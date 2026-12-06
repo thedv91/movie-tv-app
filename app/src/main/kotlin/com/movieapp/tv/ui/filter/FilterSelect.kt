@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
@@ -44,15 +45,27 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
-import com.movieapp.tv.ui.theme.Muted
+import androidx.compose.ui.text.font.FontWeight
+import androidx.tv.material3.LocalContentColor
+import com.movieapp.tv.ui.theme.Accent
+import com.movieapp.tv.ui.theme.AccentForeground
+import com.movieapp.tv.ui.theme.AccentText
+import com.movieapp.tv.ui.theme.Surface as SurfaceColor
+import com.movieapp.tv.ui.theme.Foreground
 
 data class FilterOption(val label: String, val value: String)
 
+private val ChipShape = RoundedCornerShape(10.dp)
 private val Neutral800 = Color(0xFF262626)
 private val Neutral700 = Color(0xFF404040)
 private val Neutral600 = Color(0xFF525252)
+private val OPTION_LIST_MIN_WIDTH = 200.dp
 
-/** A pill showing the chosen option; pressing it opens the options below it, and Back closes them. */
+/**
+ * A chip naming the filter and its chosen option; pressing it opens the options below it, and
+ * Back closes them. A choice other than [defaultValue] tints the chip, so the active filters
+ * read at a glance.
+ */
 @Composable
 fun FilterSelect(
   title: String,
@@ -60,29 +73,37 @@ fun FilterSelect(
   options: List<FilterOption>,
   onChange: (String) -> Unit,
   modifier: Modifier = Modifier,
+  defaultValue: String = "",
 ) {
   var open by remember { mutableStateOf(false) }
   var pillHeight by remember { mutableStateOf(0) }
   var pillWidth by remember { mutableStateOf(0) }
   val selected = options.firstOrNull { it.value == value } ?: options.firstOrNull()
 
-  Column(modifier.widthIn(min = 160.dp)) {
-    Text(title, fontSize = 12.sp, color = Muted, modifier = Modifier.padding(bottom = 4.dp))
+  // Judged on what the chip shows: a value missing from this source's options shows the first option.
+  val active = (selected?.value ?: defaultValue) != defaultValue
+  Column(modifier) {
     Box {
       Surface(
         onClick = { open = !open },
         modifier = Modifier.onSizeChanged { pillHeight = it.height; pillWidth = it.width },
-        shape = ClickableSurfaceDefaults.shape(CircleShape),
-        colors = ClickableSurfaceDefaults.colors(containerColor = Neutral800, focusedContainerColor = Neutral700),
+        shape = ClickableSurfaceDefaults.shape(ChipShape),
+        colors = ClickableSurfaceDefaults.colors(
+          containerColor = if (active) Accent.copy(alpha = 0.16f) else SurfaceColor,
+          contentColor = if (active) AccentText else Color(0xFFE4E4E7),
+          focusedContainerColor = Foreground,
+          focusedContentColor = AccentForeground,
+        ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
       ) {
         Row(
-          Modifier.widthIn(min = 160.dp).border(BorderStroke(1.dp, Neutral700), CircleShape).padding(horizontal = 16.dp, vertical = 8.dp),
-          horizontalArrangement = Arrangement.SpaceBetween,
+          Modifier.widthIn(min = 120.dp).padding(horizontal = 12.dp, vertical = 7.dp),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Text(selected?.label.orEmpty(), color = Color(0xFFE5E7EB), fontSize = 14.sp)
-          Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = Color(0xFFD1D5DB), modifier = Modifier.size(16.dp))
+          Text(title, color = LocalContentColor.current.copy(alpha = 0.6f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+          Text(selected?.label.orEmpty(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+          Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(16.dp))
         }
       }
       if (open) {
@@ -115,7 +136,7 @@ private fun OptionList(options: List<FilterOption>, value: String, selectedValue
   LazyColumn(
     state = listState,
     modifier = Modifier
-      .width(width)
+      .width(maxOf(width, OPTION_LIST_MIN_WIDTH))
       .heightIn(max = 320.dp)
       .background(Neutral800, RoundedCornerShape(8.dp))
       .border(BorderStroke(1.dp, Neutral700), RoundedCornerShape(8.dp)),
@@ -131,7 +152,7 @@ private fun OptionList(options: List<FilterOption>, value: String, selectedValue
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
       ) {
-        Text(option.label, color = Color(0xFFD1D5DB), fontSize = 14.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        Text(option.label, color = Color(0xFFD1D5DB), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
       }
     }
   }

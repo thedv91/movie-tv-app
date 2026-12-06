@@ -90,42 +90,6 @@ fun PlayerButton(
   }
 }
 
-/** A round icon button of the control bar; its label shows under it only while focused, without shifting the row. */
-@Composable
-fun ControlIconButton(
-  icon: ImageVector,
-  label: String,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  var focused by remember { mutableStateOf(false) }
-  val scale by animateFloatAsState(if (focused) 1.15f else 1f, tween(120), label = "icon-scale")
-  Column(Modifier.width(96.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    Surface(
-      onClick = onClick,
-      modifier = modifier.size(56.dp).graphicsLayer { scaleX = scale; scaleY = scale }.onFocusChanged { focused = it.isFocused },
-      shape = ClickableSurfaceDefaults.shape(CircleShape),
-      colors = ClickableSurfaceDefaults.colors(
-        containerColor = Color.White.copy(alpha = 0.1f),
-        focusedContainerColor = Color.White,
-        contentColor = Color.White,
-        focusedContentColor = Color.Black,
-      ),
-      scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-    ) {
-      Icon(icon, contentDescription = label, modifier = Modifier.size(26.dp).align(Alignment.Center), tint = if (focused) Color.Black else Color.White)
-    }
-    Text(
-      label,
-      fontSize = 12.sp,
-      fontWeight = FontWeight.Medium,
-      color = Color.White,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.padding(top = 8.dp).graphicsLayer { alpha = if (focused) 1f else 0f },
-    )
-  }
-}
 
 const val PANEL_ROW_HEIGHT = 56
 

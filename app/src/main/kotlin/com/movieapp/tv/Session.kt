@@ -33,23 +33,18 @@ class Session(private val store: UserDataStore) {
     _preferredSource.value = source
   }
 
-  fun selectProfile(profileId: String) {
-    store.setActiveProfileId(profileId)
-    _activeProfileId.value = profileId
-    _progress.value = loadProgress(profileId)
-  }
-
   fun setSubtitleStyle(style: SubtitleStyleIds) {
     store.setSubtitleStyle(style)
     _subtitleStyle.value = style
   }
 
-  fun profiles() = store.profiles()
-
   fun unfinishedProgress(): List<WatchProgress> = store.inProgress(_activeProfileId.value)
 
   fun savedProgress(movieId: String, episodeSlug: String): WatchProgress? =
     store.progress(_activeProfileId.value, movieId, episodeSlug)
+
+  /** Every record of [movieId] for the active profile; [progress] holds unfinished records only. */
+  fun movieProgress(movieId: String): List<WatchProgress> = store.movieProgress(_activeProfileId.value, movieId)
 
   fun saveProgress(progress: WatchProgress) {
     store.saveProgress(progress)

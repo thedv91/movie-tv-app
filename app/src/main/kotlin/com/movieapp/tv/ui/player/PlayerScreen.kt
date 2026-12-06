@@ -62,6 +62,7 @@ import com.movieapp.tv.domain.SourceId
 import com.movieapp.tv.domain.SubtitleCue
 import com.movieapp.tv.domain.SubtitleTrack
 import com.movieapp.tv.domain.WatchProgress
+import com.movieapp.tv.ui.detail.episodeLabel
 import com.movieapp.tv.ui.common.rememberQuery
 import com.movieapp.tv.ui.common.requestFocusIfAttached
 import com.movieapp.tv.ui.components.TvButton
@@ -115,7 +116,7 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
   val nextEpisode = resolveNextEpisode(movie, route.serverName, route.episodeSlug)
   val profileId by session.activeProfileId.collectAsState()
   val savedProgress = remember(movie.id, targetEpisode.slug) {
-    if (route.startPosition > 0) null else session.savedProgress(movie.id, targetEpisode.slug)?.takeIf { it.positionSeconds > 0 }
+    if (route.startPosition > 0 || route.fromStart) null else session.savedProgress(movie.id, targetEpisode.slug)?.takeIf { it.positionSeconds > 0 }
   }
 
   // Updated from the player's progress tick; read when saving.
@@ -194,7 +195,11 @@ fun PlayerScreen(route: PlayerRoute, back: () -> Unit, replace: (NavKey) -> Unit
     sourceUrl = streamUrl,
     posterUrl = sizedImageUrl(movie.posterUrl, BACKDROP_IMAGE_WIDTH, BACKDROP_IMAGE_QUALITY),
     title = movie.title,
-    subtitle = if (movie.type == MovieType.SERIES) targetEpisode.name else null,
+    subtitle = listOfNotNull(
+      if (movie.type == MovieType.SERIES) episodeLabel(targetEpisode.name).replaceFirstChar { it.uppercase() } else null,
+      targetServer.serverName.ifEmpty { null },
+      movie.sourceId?.label,
+    ).joinToString(" · "),
     initialPosition = route.startPosition,
     savedProgress = savedProgress,
     episodes = targetServer.episodes,
@@ -235,6 +240,7 @@ private fun TvMoviePlayer(
   onPlaybackStarted: () -> Unit,
   onBack: () -> Unit,
 ) {
+  val nextEpisodeName = nextEpisodeTitle?.let { episodeLabel(it).replaceFirstChar { c -> c.uppercase() } }
   val container = LocalAppContainer.current
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -506,14 +512,18 @@ private fun TvMoviePlayer(
         onOpenEpisodes = if (episodes.size > 1) ({ openPanel = Panel.EPISODES }) else null,
         onOpenSpeed = { openPanel = Panel.SPEED },
         onOpenSubtitles = if (subtitleTracks.isNotEmpty()) ({ openPanel = Panel.SUBTITLES }) else null,
+        episodePosition = episodes.indexOfFirst { it.slug == currentEpisodeSlug }.takeIf { it >= 0 }?.let { "${it + 1}/${episodes.size}" },
+        subtitleLabel = selectedSubtitle?.label ?: "Tắt",
+        nextEpisodeLabel = nextEpisodeName,
       )
     }
 
     val countdownSeconds = countdown
     if (countdownSeconds != null && isPlayable && openPanel == null) {
       NextEpisodeCard(
-        episodeTitle = nextEpisodeTitle,
+        episodeTitle = nextEpisodeName,
         countdownSeconds = countdownSeconds,
+        totalSeconds = AUTOPLAY_COUNTDOWN_SECONDS,
         onPlayNow = { onNextEpisode?.invoke() },
         onCancel = ::cancelCountdown,
         modifier = Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 190.dp)
@@ -559,7 +569,7 @@ private fun TvMoviePlayer(
         onReplay = controller::replay,
         onBack = onBack,
         onNextEpisode = onNextEpisode,
-        nextEpisodeTitle = nextEpisodeTitle,
+        nextEpisodeTitle = nextEpisodeName,
         posterUrl = posterUrl,
         countdownSeconds = countdown,
         onCancelCountdown = ::cancelCountdown,

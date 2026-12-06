@@ -18,6 +18,9 @@ import kotlinx.serialization.json.put
 /** Watched past this fraction of its duration, an episode no longer counts as in progress. */
 const val COMPLETION_THRESHOLD = 0.95
 
+/** Watched past [COMPLETION_THRESHOLD]. A record whose duration was never known counts as unfinished. */
+fun WatchProgress.isFinished(): Boolean = durationSeconds > 0 && positionSeconds / durationSeconds >= COMPLETION_THRESHOLD
+
 /*
  * Keys and value shapes written by the React Native build (docs/migration/mmkv-layout.md).
  * This app reads and writes the same keys in the same shapes, so it opens with the
@@ -124,11 +127,15 @@ class UserDataStore(private val store: KeyValueStore) {
   fun progress(profileId: String, movieId: String, episodeSlug: String): WatchProgress? =
     stored(profileId).readable.firstOrNull { it.movieId == movieId && it.episodeSlug == episodeSlug }
 
+  /** Every record of [movieId], finished ones included. */
+  @Synchronized
+  fun movieProgress(profileId: String, movieId: String): List<WatchProgress> = stored(profileId).readable.filter { it.movieId == movieId }
+
   /** Unfinished records, newest first. A record whose duration was never known counts as unfinished. */
   @Synchronized
   fun inProgress(profileId: String): List<WatchProgress> =
     stored(profileId).readable
-      .filter { it.durationSeconds == 0.0 || it.positionSeconds / it.durationSeconds < COMPLETION_THRESHOLD }
+      .filter { !it.isFinished() }
       .sortedByDescending { it.updatedAt }
 
   @Synchronized

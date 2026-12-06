@@ -7,9 +7,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SearchRoute : NavKey
 
-@Serializable data object ProfileRoute : NavKey
-
 @Serializable data object FilterRoute : NavKey
+
+@Serializable data object TopRoute : NavKey
 
 @Serializable data class ListRoute(val type: String) : NavKey
 
@@ -23,4 +23,6 @@ data class PlayerRoute(
   val serverName: String,
   val startPosition: Double = 0.0,
   val source: String? = null,
+  /** Starts at 0 without the resume question, even when a position is saved. */
+  val fromStart: Boolean = false,
 ) : NavKey

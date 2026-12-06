@@ -1,12 +1,8 @@
 package com.movieapp.tv.ui.home
 
 import com.movieapp.tv.data.tryOrNull
-import com.movieapp.tv.ui.common.requestFocusIfAttached
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
@@ -14,18 +10,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,22 +32,24 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation3.runtime.NavKey
 import androidx.tv.material3.Text
-import com.movieapp.tv.FilterRoute
-import com.movieapp.tv.ListRoute
 import com.movieapp.tv.LocalAppContainer
-import com.movieapp.tv.SearchRoute
+import com.movieapp.tv.data.trending.RankedMovie
 import com.movieapp.tv.data.trending.TrendingCategory
 import com.movieapp.tv.domain.SourceId
-import com.movieapp.tv.ui.components.CardActions
-import com.movieapp.tv.ui.components.preloadCardImages
-import com.movieapp.tv.ui.components.rememberCardActions
 import com.movieapp.tv.ui.common.CenteredBringIntoViewSpec
 import com.movieapp.tv.ui.common.FocusMemory
+import com.movieapp.tv.ui.common.QueryUi
 import com.movieapp.tv.ui.common.rememberFocusMemory
 import com.movieapp.tv.ui.common.rememberQuery
+import com.movieapp.tv.ui.common.requestFocusIfAttached
+import com.movieapp.tv.ui.components.CardActions
 import com.movieapp.tv.ui.components.ConfirmDialog
 import com.movieapp.tv.ui.components.ContentRow
+import com.movieapp.tv.ui.components.RailState
+import com.movieapp.tv.ui.components.RankedRow
 import com.movieapp.tv.ui.components.TvButton
+import com.movieapp.tv.ui.components.preloadCardImages
+import com.movieapp.tv.ui.components.rememberCardActions
 import com.movieapp.tv.ui.theme.Muted
 import kotlinx.coroutines.launch
 
@@ -64,8 +61,8 @@ private val HOME_LIST_ROWS = listOf(
 )
 
 private val TRENDING_ROWS = listOf(
-  TrendingCategory.TV to "Phim Bộ Xem Nhiều",
-  TrendingCategory.FILMS to "Phim Lẻ Xem Nhiều",
+  TrendingCategory.TV to "Top 10 phim bộ tuần này",
+  TrendingCategory.FILMS to "Top 10 phim lẻ tuần này",
 )
 
 private val HOME_GENRE_SLUGS = listOf(
@@ -80,15 +77,22 @@ private val GENRE_LABELS = mapOf(
   "vo-thuat" to "Võ Thuật",
 )
 
+/** Home rows use smaller posters than grids, so a row fits under the hero with the next one peeking. */
+private val HOME_CARD_WIDTH = 120.dp
+private val HOME_CARD_HEIGHT = 180.dp
+private val HERO_COPY_TOP = 36.dp
+private val HERO_COPY_HEIGHT = 228.dp
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun HomeScreen(navigate: (NavKey) -> Unit) {
+fun HomeScreen(navigate: (NavKey) -> Unit, rail: RailState) {
   val container = LocalAppContainer.current
   val session = container.session
   val lead by session.preferredSource.collectAsState()
   val profileId by session.activeProfileId.collectAsState()
   val continueItems by container.continueWatching.items.collectAsState()
   val featured = rememberQuery(container.movies.featured(lead))
+  val trending = TRENDING_ROWS.associate { (category, _) -> category to rememberQuery(container.movies.trending(category, lead)) }
 
   // Fires on entering Home, on every return to the foreground, and when the profile or source changes.
   LifecycleResumeEffect(profileId, lead) {
@@ -97,7 +101,8 @@ fun HomeScreen(navigate: (NavKey) -> Unit) {
   }
 
   var confirmExit by remember { mutableStateOf(false) }
-  BackHandler { confirmExit = true }
+  // Back moves focus to the rail first, so leaving the app takes a second, deliberate press.
+  BackHandler { if (rail.hasFocus) confirmExit = true else rail.focus() }
   val activity = LocalActivity.current
   if (confirmExit) {
     ConfirmDialog(
@@ -119,70 +124,80 @@ fun HomeScreen(navigate: (NavKey) -> Unit) {
     return
   }
 
-  val focusMemory = rememberFocusMemory()
+  val focusMemory = rememberFocusMemory(resetKey = lead)
+  // Read only inside HeroLayer: a read here would recompose every row on each dwell.
+  val focusedHero = remember { mutableStateOf<HeroItem?>(null) }
+  // A source switch from the rail reloads every row; the old source's title must not stay up.
+  LaunchedEffect(lead) { focusedHero.value = null }
   // Continue Watching titles carry the source their progress was recorded on.
-  val actions = rememberCardActions(navigate, pinSource = true)
-  val listState = rememberLazyListState()
-  // The header floats over the list, so it would cover whatever scrolls under it; it shows only
-  // while the list rests at the very top.
-  val listAtTop by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 } }
-  val scope = rememberCoroutineScope()
-  val heroButton = remember { FocusRequester() }
-  val content = remember { FocusRequester() }
-  var initialFocusDone by rememberSaveable { mutableStateOf(false) }
+  val cardActions = rememberCardActions(navigate, pinSource = true)
+  val actions = remember(cardActions) {
+    CardActions(
+      select = cardActions.select,
+      dwell = { movie ->
+        cardActions.dwell(movie)
+        focusedHero.value = HeroItem(movie)
+      },
+      progress = cardActions.progress,
+      chartPosition = cardActions.chartPosition,
+    )
+  }
   val featuredItems = featured.data.orEmpty()
-  // An empty hero is a placeholder that takes no focus, so nothing would scroll the list back to
-  // the top and the header could never be reached again.
-  val showHeader = listAtTop || featuredItems.isEmpty()
-  LaunchedEffect(featuredItems.isNotEmpty()) {
-    if (featuredItems.isNotEmpty() && !initialFocusDone && focusMemory.current == null) {
-      heroButton.requestFocusIfAttached()
-      initialFocusDone = true
-    }
+  val continueMovies = remember(continueItems) { continueItems.orEmpty().map { it.movie } }
+  val fallbackHero = (continueMovies.firstOrNull() ?: featuredItems.firstOrNull())?.let { HeroItem(it) }
+
+  val listState = rememberLazyListState()
+  val content = remember { FocusRequester() }
+  // Waits for Continue Watching, so the first focus lands on its first card rather than on a
+  // row below it that happened to load sooner. Entering the list lands on its top-most card;
+  // while every row above the fold is still a skeleton there is none, so each row that
+  // finishes loading asks again until a card holds focus and so has a key in focusMemory.
+  val firstRowsSettled = continueItems != null && !featured.isLoading
+  val trendingRowsLoading = trending.values.count { it.isLoading }
+  LaunchedEffect(firstRowsSettled, trendingRowsLoading) {
+    if (firstRowsSettled && focusMemory.current == null && !rail.isInUse) content.requestFocusIfAttached()
   }
 
   WarmHomeRows(lead, ready = !featured.isLoading)
-  val continueMovies = remember(continueItems) { continueItems.orEmpty().map { it.movie } }
 
   Box(Modifier.fillMaxSize()) {
+    HeroLayer { focusedHero.value ?: fallbackHero }
     CompositionLocalProvider(LocalBringIntoViewSpec provides CenteredBringIntoViewSpec) {
-      // The header's Down target. Entering the group lands on its top-most composed item.
       LazyColumn(
         state = listState,
         contentPadding = PaddingValues(bottom = 24.dp),
-        modifier = Modifier.focusRequester(content),
+        modifier = Modifier
+          .fillMaxSize()
+          .padding(top = HERO_COPY_TOP + HERO_COPY_HEIGHT)
+          .focusRequester(content),
       ) {
-        item(key = "hero", contentType = "hero") {
-          HeroCarousel(
-            movies = featuredItems,
-            isLoading = featured.isLoading,
-            onSelectMovie = actions.select,
-            onFocused = { scope.launch { listState.animateScrollToItem(0) } },
-            buttonFocusRequester = heroButton,
-          )
-        }
-        item(key = "quick", contentType = "quick") {
-          QuickCategoryTiles(onSelectCategory = { slug -> navigate(ListRoute(slug)) })
-        }
         val continueList = continueItems
         if (continueList == null || continueList.isNotEmpty()) {
           item(key = "continue", contentType = "row") {
             ContentRow(
-              title = "Tiếp Tục Xem",
+              title = "Xem tiếp",
               items = continueMovies,
               isLoading = continueList == null,
               actions = actions,
               focusMemory = focusMemory,
               rowKey = "continue",
+              cardWidth = HOME_CARD_WIDTH,
+              cardHeight = HOME_CARD_HEIGHT,
+              leftExits = true,
             )
           }
         }
         TRENDING_ROWS.forEach { (category, title) ->
-          item(key = "trending:${category.name}", contentType = "row") { TrendingRow(category, title, lead, actions, focusMemory) }
+          item(key = "trending:${category.name}", contentType = "ranked") {
+            TrendingRow(category, title, trending.getValue(category), actions, focusMemory, onDwell = { ranked ->
+              cardActions.dwell(ranked.movie)
+              focusedHero.value = HeroItem(ranked.movie, "#${ranked.rank} · $title")
+            })
+          }
         }
         item(key = "featured", contentType = "row") {
           ContentRow(
-            title = "Phim Mới Cập Nhật",
+            title = "Phim mới cập nhật",
             items = featuredItems,
             isLoading = featured.isLoading,
             isError = featured.isError,
@@ -190,6 +205,9 @@ fun HomeScreen(navigate: (NavKey) -> Unit) {
             actions = actions,
             focusMemory = focusMemory,
             rowKey = "featured",
+            cardWidth = HOME_CARD_WIDTH,
+            cardHeight = HOME_CARD_HEIGHT,
+            leftExits = true,
           )
         }
         HOME_LIST_ROWS.forEach { (slug, title) ->
@@ -200,10 +218,15 @@ fun HomeScreen(navigate: (NavKey) -> Unit) {
         }
       }
     }
-    AnimatedVisibility(visible = showHeader, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.TopStart)) {
-      HomeHeader(onFilter = { navigate(FilterRoute) }, onSearch = { navigate(SearchRoute) }, content = content)
-    }
   }
+}
+
+/** The focused title's backdrop and copy above the rows; the only reader of the focused hero. */
+@Composable
+private fun HeroLayer(hero: () -> HeroItem?) {
+  val item = hero()
+  HomeBackdrop(item?.movie)
+  HomeHeroCopy(item, Modifier.padding(start = 16.dp, top = HERO_COPY_TOP).height(HERO_COPY_HEIGHT))
 }
 
 /** Cards per row whose artwork is fetched before the row scrolls into view. */
@@ -230,8 +253,8 @@ private fun WarmHomeRows(lead: SourceId, ready: Boolean) {
     }
     TRENDING_ROWS.forEach { (category, _) ->
       launch {
-        val movies = tryOrNull { container.queryCache.get(container.movies.trending(category, lead)) } ?: return@launch
-        preloadCardImages(context, movies, WARMED_IMAGES_PER_ROW)
+        val ranked = tryOrNull { container.queryCache.get(container.movies.trending(category, lead)) } ?: return@launch
+        preloadCardImages(context, ranked.map { it.movie }, WARMED_IMAGES_PER_ROW)
       }
     }
   }
@@ -249,21 +272,32 @@ private fun ListRow(slug: String, title: String, lead: SourceId, actions: CardAc
     actions = actions,
     focusMemory = focusMemory,
     rowKey = "list:$slug",
+    cardWidth = HOME_CARD_WIDTH,
+    cardHeight = HOME_CARD_HEIGHT,
+    leftExits = true,
   )
 }
 
 @Composable
-private fun TrendingRow(category: TrendingCategory, title: String, lead: SourceId, actions: CardActions, focusMemory: FocusMemory) {
-  val query = rememberQuery(LocalAppContainer.current.movies.trending(category, lead))
-  ContentRow(
+private fun TrendingRow(
+  category: TrendingCategory,
+  title: String,
+  query: QueryUi<List<RankedMovie>>,
+  actions: CardActions,
+  focusMemory: FocusMemory,
+  onDwell: (RankedMovie) -> Unit,
+) {
+  RankedRow(
     title = title,
     items = query.data.orEmpty(),
     isLoading = query.isLoading,
     isError = query.isError,
     onRetry = query.retry,
     actions = actions,
+    onDwell = onDwell,
     focusMemory = focusMemory,
     rowKey = "trending:${category.name}",
+    leftExits = true,
   )
 }
 
@@ -281,5 +315,8 @@ private fun GenreRow(slug: String, lead: SourceId, actions: CardActions, focusMe
     actions = actions,
     focusMemory = focusMemory,
     rowKey = "genre:$slug",
+    cardWidth = HOME_CARD_WIDTH,
+    cardHeight = HOME_CARD_HEIGHT,
+    leftExits = true,
   )
 }

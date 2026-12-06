@@ -24,6 +24,22 @@ data class TrendingEntry(val category: TrendingCategory, val rank: Int, val slug
 @Serializable
 data class TrendingFeed(val items: List<TrendingEntry>)
 
+/** A title's place in the chart. */
+@Serializable
+data class ChartPosition(val category: TrendingCategory, val rank: Int)
+
+/**
+ * Each source's slug for a charted title, mapped to its place, so a card from any source can
+ * show its rank without a detail request. Two sources rarely give different titles one slug;
+ * when they do, the card of the other title shows a rank that is not its own.
+ */
+fun TrendingFeed.positionsBySlug(): Map<String, ChartPosition> =
+  items.flatMap { entry -> entry.slugs.values.map { slug -> slug to ChartPosition(entry.category, entry.rank) } }.toMap()
+
+/** A title with its chart position, which stays the chart's own when a title no source can serve is left out. */
+@Serializable
+data class RankedMovie(val rank: Int, val movie: Movie)
+
 private val feedJson = Json { ignoreUnknownKeys = true }
 
 fun parseTrendingFeed(text: String): TrendingFeed = feedJson.decodeFromString(TrendingFeed.serializer(), text)

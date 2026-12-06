@@ -1,5 +1,9 @@
 package com.movieapp.tv.ui.player
 
+import com.movieapp.tv.ui.theme.Accent
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -92,12 +96,14 @@ fun ResumeDialog(savedPosition: Double, savedDuration: Double, onResume: () -> U
 @Composable
 fun PlayerErrorOverlay(message: String?, onRetry: () -> Unit, onBack: () -> Unit) {
   val retryFocus = remember { FocusRequester() }
-  Column(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.85f)), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-    Text("Không phát được video", color = Color.White, fontSize = 18.sp, modifier = Modifier.padding(bottom = 8.dp))
-    if (message != null) Text(message, color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, modifier = Modifier.padding(bottom = 16.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-      PlayerButton("Thử lại", onRetry, Modifier.focusRequester(retryFocus))
-      PlayerButton("Quay lại", onBack)
+  Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
+    Column(Modifier.width(420.dp).background(DialogColor, RoundedCornerShape(16.dp)).padding(24.dp)) {
+      Text("Không phát được video", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(bottom = 8.dp))
+      if (message != null) Text(message, color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(bottom = 20.dp))
+      Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        PlayerButton("Thử lại", onRetry, Modifier.focusRequester(retryFocus))
+        PlayerButton("Quay lại", onBack)
+      }
     }
   }
   LaunchedEffect(Unit) { retryFocus.requestFocusIfAttached() }
@@ -159,11 +165,23 @@ fun EndedOverlay(
 
 /** Bottom-right prompt over an episode's closing seconds; it sits above the control bar so the two never overlap. */
 @Composable
-fun NextEpisodeCard(episodeTitle: String?, countdownSeconds: Int, onPlayNow: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) {
+fun NextEpisodeCard(
+  episodeTitle: String?,
+  countdownSeconds: Int,
+  totalSeconds: Int,
+  onPlayNow: () -> Unit,
+  onCancel: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
   val playFocus = remember { FocusRequester() }
-  Column(modifier.background(Color.Black.copy(alpha = 0.85f), RoundedCornerShape(12.dp)).padding(20.dp)) {
-    Text("TẬP TIẾP THEO", color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-    Text(episodeTitle.orEmpty(), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
+  Column(modifier.width(300.dp).background(DialogColor, RoundedCornerShape(14.dp)).padding(18.dp)) {
+    Row(Modifier.padding(bottom = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      CountdownRing(countdownSeconds, totalSeconds)
+      Column {
+        Text("TẬP TIẾP THEO", color = Color.White.copy(alpha = 0.5f), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+        Text(episodeTitle.orEmpty(), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+      }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
       PlayerButton("Phát ngay ($countdownSeconds)", onPlayNow, Modifier.focusRequester(playFocus), Icons.Filled.PlayArrow)
       PlayerButton("Hủy", onCancel)
@@ -316,4 +334,20 @@ fun SubtitlePanel(
     }
   }
   LaunchedEffect(Unit) { selectedFocus.requestFocusIfAttached() }
+}
+
+private val DialogColor = Color(0xFF18181B).copy(alpha = 0.96f)
+
+/** The seconds left inside a ring that empties as they run out. */
+@Composable
+private fun CountdownRing(seconds: Int, total: Int) {
+  val fraction = if (total <= 0) 0f else (seconds.toFloat() / total).coerceIn(0f, 1f)
+  Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+    Canvas(Modifier.fillMaxSize()) {
+      val stroke = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
+      drawArc(Color.White.copy(alpha = 0.15f), 0f, 360f, useCenter = false, style = stroke)
+      drawArc(Accent, -90f, 360f * fraction, useCenter = false, style = stroke)
+    }
+    Text(seconds.toString(), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+  }
 }

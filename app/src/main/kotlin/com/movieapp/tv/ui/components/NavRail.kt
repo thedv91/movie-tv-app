@@ -22,7 +22,6 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material.icons.outlined.Whatshot
@@ -80,7 +79,6 @@ enum class TopLevelDestination(val label: String, val icon: ImageVector, val rou
   TOP("Xem nhiều", Icons.Outlined.Whatshot, TopRoute),
   MOVIES("Phim lẻ", Icons.Outlined.Movie, ListRoute("phim-le")),
   SERIES("Phim bộ", Icons.Outlined.PhotoLibrary, ListRoute("phim-bo")),
-  ANIMATION("Hoạt hình", Icons.Outlined.SentimentSatisfied, ListRoute("hoat-hinh")),
   TV_SHOWS("TV Shows", Icons.Outlined.Tv, ListRoute("tv-shows")),
   FILTER("Bộ lọc", Icons.Outlined.Tune, FilterRoute);
 

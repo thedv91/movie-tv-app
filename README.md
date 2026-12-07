@@ -7,7 +7,7 @@ An Android TV app for browsing and watching movies and series from Vietnamese ca
 ## What it does
 
 - Home shows the focused card's title, facts and synopsis over its backdrop. Below it are Continue Watching, the weekly Top 10 rows, recent updates and genre rows.
-- The left rail opens Search, Home, Xem nhiều (Top 10), Phim lẻ, Phim bộ, Hoạt hình, TV Shows and Bộ lọc. Its last item switches the lead source.
+- The left rail opens Search, Home, Xem nhiều (Top 10), Phim lẻ, Phim bộ, TV Shows and Bộ lọc. Its last item switches the lead source.
 - The detail page's main button resumes an unfinished episode or plays the next one, based on saved progress.
 - The player has subtitles with adjustable font, colour, size and position, playback speed, an episode panel and a next-episode countdown.
 - Search uses an on-screen keyboard, plus Vietnamese voice input on devices that have a speech recognition service.

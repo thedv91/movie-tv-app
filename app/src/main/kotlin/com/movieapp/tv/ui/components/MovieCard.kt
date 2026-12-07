@@ -8,12 +8,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
@@ -30,7 +28,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -50,22 +50,33 @@ import com.movieapp.tv.ui.common.FocusMemory
 import com.movieapp.tv.ui.common.restorableFocus
 import com.movieapp.tv.ui.theme.Accent
 import com.movieapp.tv.ui.theme.AccentForeground
+import com.movieapp.tv.ui.theme.Muted
 import com.movieapp.tv.ui.theme.Rating
 import com.movieapp.tv.ui.theme.Surface as SurfaceColor
+import com.movieapp.tv.ui.theme.Warning
 import kotlinx.coroutines.delay
 
 /** A card must hold focus this long before its detail page is prefetched, so a fast scroll does not fire a request per card. */
 private const val PREFETCH_DWELL_MS = 350L
 
 private val CardShape = RoundedCornerShape(8.dp)
-private val TrailerColor = Color(0xFFD97706)
-private val SingleColor = Color(0xD9E11D48)
-private val SeriesColor = Color(0xD90284C7)
+
+/** Near-opaque behind the text, because many posters print their own title there. */
+private val CaptionScrim = Brush.verticalGradient(0f to Color.Transparent, 0.3f to Color.Black.copy(alpha = 0.85f), 1f to Color.Black.copy(alpha = 0.96f))
+
+// Passed as whole styles: tv-material's default line height and letter spacing are sized for 16 sp body text.
+// The heading line break evens out a two-line title, so its last word does not sit alone.
+private val CaptionTitleStyle = TextStyle(color = Color.White, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading)
+private val CaptionFactStyle = TextStyle(fontSize = 10.sp, lineHeight = 13.sp, fontWeight = FontWeight.Medium)
+
+/** The year and score chips; sized so "2026" and "10.0" fit side by side on the narrowest cards, those of the Top 10 page. */
+private val CornerChip = Modifier.background(Color.Black.copy(alpha = 0.85f), RoundedCornerShape(6.dp)).padding(horizontal = 4.dp, vertical = 2.dp)
+private val CornerChipStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
 
 /**
  * Portrait card. At rest it draws only the artwork, the viewer's progress and, for a title in
- * the weekly chart, its [chartRank]; the other badges, episode label and title are composed
- * only while the card holds focus, because laying out that text dominates a card's cost on TV
+ * the weekly chart, its [chartRank]; the year, score, title and facts are composed only
+ * while the card holds focus, because laying out that text dominates a card's cost on TV
  * hardware. The rank stays at rest because the chart holds twenty titles, so few cards on a
  * screen carry one. The detail prefetch has its own gate, [PREFETCH_DWELL_MS].
  */
@@ -111,7 +122,7 @@ fun MovieCard(
         )
         if (focused) {
           CardBadges(movie, chartRank, Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp))
-          CardCaption(movie, hasProgress = progress != null, modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.55f))
+          CardCaption(movie, Modifier.align(Alignment.BottomStart).fillMaxWidth())
         } else if (chartRank != null) {
           RankBadge(chartRank, Modifier.align(Alignment.TopStart).padding(6.dp))
         }
@@ -121,29 +132,30 @@ fun MovieCard(
   }
 }
 
+/**
+ * The release year on the left and the score on the right. A charted card keeps its rank where
+ * it sits at rest and puts the year under it, because narrow cards cannot fit all three abreast.
+ */
 @Composable
 private fun CardBadges(movie: Movie, chartRank: Int?, modifier: Modifier) {
   val rating = movie.tmdbRating
-  Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-    if (chartRank != null) RankBadge(chartRank)
-    if (movie.quality.isNotEmpty()) Badge(movie.quality.uppercase(), Accent, AccentForeground)
-    if (movie.language.isNotEmpty()) Badge(movie.language, Color.Black.copy(alpha = 0.7f), Color.White, Modifier.widthIn(max = 64.dp))
+  Row(modifier) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      if (chartRank != null) RankBadge(chartRank)
+      if (movie.releaseYear > 0) Text(movie.releaseYear.toString(), style = CornerChipStyle, color = Color.White, maxLines = 1, softWrap = false, modifier = CornerChip)
+    }
+    Spacer(Modifier.weight(1f))
     if (rating != null && rating > 0) {
-      Spacer(Modifier.weight(1f))
-      Row(
-        Modifier.background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-      ) {
+      Row(CornerChip, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Icon(Icons.Filled.Star, contentDescription = null, tint = Rating, modifier = Modifier.size(8.dp))
-        Text(formatRating(rating), color = Rating, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        Text(formatRating(rating), style = CornerChipStyle, color = Rating, maxLines = 1, softWrap = false)
       }
     }
   }
 }
 
 @Composable
-private fun CardCaption(movie: Movie, hasProgress: Boolean, modifier: Modifier) {
+private fun CardCaption(movie: Movie, modifier: Modifier) {
   val isTrailer = movie.status == MovieStatus.TRAILER
   val label = when {
     isTrailer -> "Trailer"
@@ -151,19 +163,14 @@ private fun CardCaption(movie: Movie, hasProgress: Boolean, modifier: Modifier) 
     movie.type == MovieType.SINGLE -> "Phim lẻ"
     else -> "Phim bộ"
   }
-  val labelColor = when {
-    isTrailer -> TrailerColor
-    movie.type == MovieType.SINGLE -> SingleColor
-    else -> SeriesColor
-  }
+  val release = listOf(movie.quality.uppercase(), movie.language).filter { it.isNotEmpty() }.joinToString(" · ")
   Column(
-    modifier
-      .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f))))
-      .padding(start = 6.dp, end = 6.dp, bottom = if (hasProgress) 6.dp else 8.dp),
-    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.Bottom),
+    modifier.background(CaptionScrim).padding(start = 8.dp, end = 8.dp, top = 18.dp, bottom = 6.dp),
+    verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
-    Badge(label, labelColor, Color.White)
-    Text(movie.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text(movie.title, style = CaptionTitleStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text(label, style = CaptionFactStyle, color = if (isTrailer) Warning else Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    if (release.isNotEmpty()) Text(release, style = CaptionFactStyle, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 
@@ -175,18 +182,5 @@ private fun RankBadge(rank: Int, modifier: Modifier = Modifier) {
     color = AccentForeground,
     fontSize = 11.sp,
     fontWeight = FontWeight.ExtraBold,
-  )
-}
-
-@Composable
-private fun Badge(text: String, background: Color, content: Color, modifier: Modifier = Modifier) {
-  Text(
-    text,
-    modifier = modifier.background(background, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-    color = content,
-    fontSize = 10.sp,
-    fontWeight = FontWeight.Bold,
-    maxLines = 1,
-    overflow = TextOverflow.Ellipsis,
   )
 }

@@ -1,6 +1,7 @@
 package com.movieapp.tv.ui.home
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -20,18 +21,27 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
 import com.movieapp.tv.data.image.BACKDROP_IMAGE_QUALITY
 import com.movieapp.tv.data.image.BACKDROP_IMAGE_WIDTH
 import com.movieapp.tv.data.image.sizedImageUrl
@@ -42,7 +52,12 @@ import com.movieapp.tv.ui.theme.AccentForeground
 import com.movieapp.tv.ui.theme.Background
 import com.movieapp.tv.ui.theme.Muted
 
-private const val HERO_FADE_MS = 200
+private const val BACKDROP_FADE_MS = 300
+
+// The old copy is mostly gone before the new one is readable: two titles at half opacity on the same spot read as noise.
+private const val COPY_FADE_OUT_MS = 150
+private const val COPY_FADE_IN_MS = 250
+private const val COPY_FADE_IN_DELAY_MS = 75
 
 /** What the top of Home describes: the card that last held focus, and its chart position when it came from a chart row. */
 data class HeroItem(val movie: Movie, val badge: String? = null)
@@ -50,17 +65,21 @@ data class HeroItem(val movie: Movie, val badge: String? = null)
 /** The hero item's landscape artwork across the top right, fading into the page on the left and bottom. */
 @Composable
 fun HomeBackdrop(movie: Movie?, modifier: Modifier = Modifier) {
+  val artworkUrl = movie?.let { sizedImageUrl(it.posterUrl.ifEmpty { it.thumbUrl }, BACKDROP_IMAGE_WIDTH, BACKDROP_IMAGE_QUALITY) }.orEmpty()
   Box(modifier.fillMaxSize()) {
     Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.72f).fillMaxHeight(0.7f)) {
       AnimatedContent(
-        targetState = movie,
-        transitionSpec = { fadeIn(tween(HERO_FADE_MS)) togetherWith fadeOut(tween(HERO_FADE_MS)) },
-        contentKey = { it?.id },
+        targetState = rememberLoadedArtwork(artworkUrl),
+        transitionSpec = {
+          // The old artwork stays opaque under the new one; fading both at once dims the picture halfway through.
+          val exit = if (targetState.isEmpty()) fadeOut(tween(BACKDROP_FADE_MS)) else ExitTransition.KeepUntilTransitionsFinished
+          fadeIn(tween(BACKDROP_FADE_MS)) togetherWith exit
+        },
         label = "home-backdrop",
-      ) { shown ->
-        if (shown != null) {
+      ) { shownUrl ->
+        if (shownUrl.isNotEmpty()) {
           AsyncImage(
-            model = sizedImageUrl(shown.posterUrl.ifEmpty { shown.thumbUrl }, BACKDROP_IMAGE_WIDTH, BACKDROP_IMAGE_QUALITY),
+            model = shownUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
@@ -73,6 +92,23 @@ fun HomeBackdrop(movie: Movie?, modifier: Modifier = Modifier) {
   }
 }
 
+/**
+ * Follows [url] once its image is in the memory cache, so the artwork on screen stays up while
+ * the next one downloads. Empty when [url] is empty or fails to load.
+ */
+@Composable
+private fun rememberLoadedArtwork(url: String): String {
+  val context = LocalContext.current
+  // Starts at the current url, so returning to the screen draws its artwork without a fade.
+  var loadedUrl by remember { mutableStateOf(url) }
+  LaunchedEffect(url) {
+    if (url == loadedUrl) return@LaunchedEffect
+    val isLoaded = url.isNotEmpty() && SingletonImageLoader.get(context).execute(ImageRequest.Builder(context).data(url).build()) is SuccessResult
+    loadedUrl = if (isLoaded) url else ""
+  }
+  return loadedUrl
+}
+
 /** The hero item's title and facts. It takes no focus; the rows below drive it. */
 @Composable
 fun HomeHeroCopy(item: HeroItem?, modifier: Modifier = Modifier) {
@@ -80,7 +116,10 @@ fun HomeHeroCopy(item: HeroItem?, modifier: Modifier = Modifier) {
     if (item == null) return@Box
     AnimatedContent(
       targetState = item,
-      transitionSpec = { fadeIn(tween(HERO_FADE_MS)) togetherWith fadeOut(tween(0)) },
+      transitionSpec = {
+        // No size transform: it would clip the new copy while the box grows from a one-line title to a two-line one.
+        fadeIn(tween(COPY_FADE_IN_MS, COPY_FADE_IN_DELAY_MS)) togetherWith fadeOut(tween(COPY_FADE_OUT_MS)) using null
+      },
       contentKey = { it.movie.id to it.badge },
       label = "home-hero-copy",
     ) { shown -> HeroFacts(shown) }

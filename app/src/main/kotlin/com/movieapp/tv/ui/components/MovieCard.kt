@@ -1,6 +1,8 @@
 package com.movieapp.tv.ui.components
 
 import com.movieapp.tv.ui.common.formatRating
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +63,10 @@ import kotlinx.coroutines.delay
 /** A card must hold focus this long before its detail page is prefetched, so a fast scroll does not fire a request per card. */
 private const val PREFETCH_DWELL_MS = 350L
 
+// The card losing focus clears first, so the eye follows the one gaining it.
+private const val INFO_FADE_IN_MS = 180
+private const val INFO_FADE_OUT_MS = 120
+
 private val CardShape = RoundedCornerShape(8.dp)
 
 /** Near-opaque behind the text, because many posters print their own title there. */
@@ -76,9 +84,9 @@ private val CornerChipStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeigh
 /**
  * Portrait card. At rest it draws only the artwork, the viewer's progress and, for a title in
  * the weekly chart, its [chartRank]; the year, score, title and facts are composed only
- * while the card holds focus, because laying out that text dominates a card's cost on TV
- * hardware. The rank stays at rest because the chart holds twenty titles, so few cards on a
- * screen carry one. The detail prefetch has its own gate, [PREFETCH_DWELL_MS].
+ * while the card holds focus or fades them out after losing it, because laying out that text
+ * dominates a card's cost on TV hardware. The rank stays at rest because the chart holds
+ * twenty titles, so few cards on a screen carry one. The detail prefetch has its own gate, [PREFETCH_DWELL_MS].
  */
 @Composable
 fun MovieCard(
@@ -101,6 +109,9 @@ fun MovieCard(
       currentOnDwell()
     }
   }
+  val infoAlpha = animateFloatAsState(if (focused) 1f else 0f, tween(if (focused) INFO_FADE_IN_MS else INFO_FADE_OUT_MS), label = "card-info")
+  // Derived, so the card recomposes when the fade starts and ends rather than on each of its frames.
+  val isInfoVisible by remember { derivedStateOf { infoAlpha.value > 0f } }
   Surface(
     onClick = onClick,
     modifier = modifier
@@ -120,9 +131,10 @@ fun MovieCard(
           contentScale = ContentScale.Crop,
           modifier = Modifier.fillMaxSize(),
         )
-        if (focused) {
-          CardBadges(movie, chartRank, Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp))
-          CardCaption(movie, Modifier.align(Alignment.BottomStart).fillMaxWidth())
+        if (focused || isInfoVisible) {
+          val infoFade = Modifier.graphicsLayer { alpha = infoAlpha.value }
+          CardBadges(movie, chartRank, infoFade, Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp))
+          CardCaption(movie, Modifier.align(Alignment.BottomStart).fillMaxWidth().then(infoFade))
         } else if (chartRank != null) {
           RankBadge(chartRank, Modifier.align(Alignment.TopStart).padding(6.dp))
         }
@@ -135,18 +147,19 @@ fun MovieCard(
 /**
  * The release year on the left and the score on the right. A charted card keeps its rank where
  * it sits at rest and puts the year under it, because narrow cards cannot fit all three abreast.
+ * [infoFade] applies to the year and score only: the rank is on the card at rest too, so fading it would blink.
  */
 @Composable
-private fun CardBadges(movie: Movie, chartRank: Int?, modifier: Modifier) {
+private fun CardBadges(movie: Movie, chartRank: Int?, infoFade: Modifier, modifier: Modifier) {
   val rating = movie.tmdbRating
   Row(modifier) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
       if (chartRank != null) RankBadge(chartRank)
-      if (movie.releaseYear > 0) Text(movie.releaseYear.toString(), style = CornerChipStyle, color = Color.White, maxLines = 1, softWrap = false, modifier = CornerChip)
+      if (movie.releaseYear > 0) Text(movie.releaseYear.toString(), style = CornerChipStyle, color = Color.White, maxLines = 1, softWrap = false, modifier = infoFade.then(CornerChip))
     }
     Spacer(Modifier.weight(1f))
     if (rating != null && rating > 0) {
-      Row(CornerChip, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+      Row(infoFade.then(CornerChip), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Icon(Icons.Filled.Star, contentDescription = null, tint = Rating, modifier = Modifier.size(8.dp))
         Text(formatRating(rating), style = CornerChipStyle, color = Rating, maxLines = 1, softWrap = false)
       }

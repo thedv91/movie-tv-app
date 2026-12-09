@@ -1,6 +1,8 @@
 package com.movieapp.tv.ui.top
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +13,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
@@ -41,7 +46,6 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.movieapp.tv.LocalAppContainer
 import com.movieapp.tv.data.trending.RankedMovie
-import com.movieapp.tv.data.trending.TrendingCategory
 import com.movieapp.tv.ui.common.FocusMemory
 import com.movieapp.tv.ui.common.rememberFocusMemory
 import com.movieapp.tv.ui.common.rememberQuery
@@ -61,18 +65,8 @@ import com.movieapp.tv.ui.theme.AccentForeground
 import com.movieapp.tv.ui.theme.Foreground
 import com.movieapp.tv.ui.theme.Muted
 
-/** Tab order follows Home's chart rows: series first. */
-private val TOP_TABS = listOf(TrendingCategory.TV, TrendingCategory.FILMS)
-
-/** The chart's name where a screen names it in a word. */
-val TrendingCategory.label: String
-  get() = when (this) {
-    TrendingCategory.TV -> "Phim bộ"
-    TrendingCategory.FILMS -> "Phim lẻ"
-  }
-
 private const val TOP_COLUMNS = 5
-/** Two rows of five must fit under the hero without scrolling, so all ten titles are on screen at once. */
+/** Two rows of five fit under the hero, so a ten-title chart is on screen at once; a longer chart scrolls below the hero. */
 private val TOP_CARD_WIDTH = 84.dp
 private val TOP_CARD_HEIGHT = 126.dp
 private val TOP_HERO_HEIGHT = 176.dp
@@ -80,24 +74,29 @@ private val RANK_SLOT_WIDTH = 50.dp
 private val TopRankStyle = TextStyle(fontSize = 76.sp, lineHeight = 64.sp, fontWeight = FontWeight.ExtraBold, color = Muted, drawStyle = Stroke(width = 3f))
 
 /**
- * The weekly chart as a page: one tab per category, its ten titles in a grid that fits the
- * screen, and the focused title described above the grid.
+ * The charts as a page: one tab per chart in the feed, in Home's row order, the selected
+ * chart's titles in a grid of five columns, and the focused title described above
+ * the grid.
  */
 @Composable
 fun TopScreen(navigate: (NavKey) -> Unit, rail: RailState) {
   val container = LocalAppContainer.current
   val lead by container.session.preferredSource.collectAsState()
-  var category by rememberSaveable { mutableStateOf(TrendingCategory.TV) }
-  val query = rememberQuery(container.movies.trending(category, lead))
+  val feed = rememberQuery(container.movies.trendingFeed())
+  val charts = feed.data?.lists.orEmpty()
+  var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+  // A saved tab whose chart the feed has since dropped falls back to the first chart.
+  val selected = charts.find { it.id == selectedId } ?: charts.firstOrNull()
+  val query = selected?.let { rememberQuery(container.movies.trending(it.id, lead)) }
   // Chart titles open on the source that resolved them, as on Home.
   val actions = rememberCardActions(navigate, pinSource = true)
   // Each tab starts with no remembered card, so a tab switch never pulls focus back into the grid.
-  val focusMemory = rememberFocusMemory(resetKey = "${lead.id}:${category.name}")
+  val focusMemory = rememberFocusMemory(resetKey = "${lead.id}:${selected?.id}")
   val tabsHaveFocus = remember { mutableStateOf(false) }
   // Read only inside the hero, so a dwell does not recompose the grid.
   val focused = remember { mutableStateOf<RankedMovie?>(null) }
-  LaunchedEffect(category, lead) { focused.value = null }
-  val ranked = query.data.orEmpty()
+  LaunchedEffect(selected?.id, lead) { focused.value = null }
+  val ranked = query?.data.orEmpty()
 
   val firstCard = remember { FocusRequester() }
   LaunchedEffect(ranked.firstOrNull()?.movie?.id) {
@@ -105,49 +104,58 @@ fun TopScreen(navigate: (NavKey) -> Unit, rail: RailState) {
   }
 
   Box(Modifier.fillMaxSize()) {
-    TopHero({ focused.value }, fallback = ranked.firstOrNull(), category.label)
+    TopHero({ focused.value }, fallback = ranked.firstOrNull(), selected?.title.orEmpty())
     Column(Modifier.fillMaxSize().padding(start = 28.dp, top = 20.dp, end = 30.dp)) {
+      // The feed decides how many tabs there are, so the row scrolls the focused tab into view.
       Row(
-        Modifier.onFocusChanged { tabsHaveFocus.value = it.hasFocus },
+        Modifier.onFocusChanged { tabsHaveFocus.value = it.hasFocus }.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        TOP_TABS.forEachIndexed { index, tab ->
+        charts.forEachIndexed { index, chart ->
           CategoryTab(
-            tab.label,
-            selected = tab == category,
-            onSelect = { category = tab },
+            chart.tabTitle,
+            selected = chart.id == selected?.id,
+            onSelect = { selectedId = chart.id },
             // Nothing sits right of the tabs, and a geometric search would drop into the grid below.
-            modifier = if (index == TOP_TABS.lastIndex) Modifier.focusProperties { right = FocusRequester.Cancel } else Modifier,
+            modifier = if (index == charts.lastIndex) Modifier.focusProperties { right = FocusRequester.Cancel } else Modifier,
           )
         }
-        Text("Top 10 Netflix tại Việt Nam, cập nhật mỗi tuần", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(start = 12.dp))
+        selected?.description?.takeIf { it.isNotEmpty() }?.let {
+          Text(it, color = Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
+        }
       }
       Box(Modifier.height(TOP_HERO_HEIGHT + 12.dp))
       when {
+        selected == null || query == null -> if (feed.isLoading) SkeletonGrid() else ChartError(onRetry = feed.retry)
         query.isLoading -> SkeletonGrid()
-        query.isError || ranked.isEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-          Text("Không thể tải bảng xếp hạng", color = Muted, fontSize = 14.sp)
-          TvButton(onClick = query.retry, label = "Thử lại", variant = ButtonVariant.SECONDARY)
-        }
-        else -> ChartGrid(ranked, category, actions, focusMemory, firstCard, onDwell = { focused.value = it })
+        query.isError || ranked.isEmpty() -> ChartError(onRetry = query.retry)
+        else -> ChartGrid(ranked, selected.id, actions, focusMemory, firstCard, onDwell = { focused.value = it }, Modifier.weight(1f))
       }
     }
   }
 }
 
+@Composable
+private fun ChartError(onRetry: () -> Unit) {
+  Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Text("Không thể tải bảng xếp hạng", color = Muted, fontSize = 14.sp)
+    TvButton(onClick = onRetry, label = "Thử lại", variant = ButtonVariant.SECONDARY)
+  }
+}
+
 /** The focused title's backdrop and facts; the only reader of [focused]. */
 @Composable
-private fun TopHero(focused: () -> RankedMovie?, fallback: RankedMovie?, categoryLabel: String) {
+private fun TopHero(focused: () -> RankedMovie?, fallback: RankedMovie?, chartTitle: String) {
   val shown = focused() ?: fallback
   HomeBackdrop(shown?.movie)
   HomeHeroCopy(
-    shown?.let { HeroItem(it.movie, "#${it.rank} · Top 10 ${categoryLabel.lowercase()}") },
+    shown?.let { HeroItem(it.movie, "#${it.rank} · $chartTitle") },
     Modifier.padding(start = 28.dp, top = 72.dp).height(TOP_HERO_HEIGHT),
   )
 }
 
-/** A tab switches as focus reaches it, as TV tab rows do; both charts come from one cached feed. */
+/** A tab switches as focus reaches it, as TV tab rows do; every chart comes from one cached feed. */
 @Composable
 private fun CategoryTab(label: String, selected: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier) {
   Surface(
@@ -170,20 +178,28 @@ private fun CategoryTab(label: String, selected: Boolean, onSelect: () -> Unit, 
 @Composable
 private fun ChartGrid(
   ranked: List<RankedMovie>,
-  category: TrendingCategory,
+  chartId: String,
   actions: CardActions,
   focusMemory: FocusMemory,
   firstCard: FocusRequester,
   onDwell: (RankedMovie) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val first = ranked.first()
-  Column(Modifier.focusRestorer(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+  // Each chart opens at its top; one state shared across tabs would land a 40-title chart's
+  // offset on the next chart. Saved, so returning from a title's detail keeps the offset.
+  val scroll = rememberSaveable(chartId, saver = ScrollState.Saver) { ScrollState(0) }
+  Column(
+    // The padding keeps a focused card's scale-up inside the scrolling area's clip.
+    modifier.verticalScroll(scroll).focusRestorer().padding(top = 6.dp, bottom = 16.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
     ranked.chunked(TOP_COLUMNS).forEach { row ->
       Row {
         row.forEach { entry ->
           Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom) {
             // Tucked under the card's left edge, as on Home's chart rows.
-            // A fixed slot lets "10" spill left instead of squeezing its card.
+            // A fixed slot lets a two-digit rank spill left instead of squeezing its card.
             Text(
               entry.rank.toString(),
               style = TopRankStyle,
@@ -200,7 +216,7 @@ private fun ChartGrid(
                 onDwell(entry)
               },
               focusMemory = focusMemory,
-              focusKey = "top:${category.name}:${entry.movie.id}",
+              focusKey = "top:$chartId:${entry.movie.id}",
               width = TOP_CARD_WIDTH,
               imageHeight = TOP_CARD_HEIGHT,
               modifier = Modifier.zIndex(1f).then(if (entry === first) Modifier.focusRequester(firstCard) else Modifier),

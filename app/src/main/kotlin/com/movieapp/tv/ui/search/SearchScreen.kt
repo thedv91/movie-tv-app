@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
 import androidx.tv.material3.Text
 import com.movieapp.tv.LocalAppContainer
-import com.movieapp.tv.data.trending.TrendingCategory
 import com.movieapp.tv.domain.Movie
 import com.movieapp.tv.ui.common.FocusMemory
 import com.movieapp.tv.ui.common.rememberFocusMemory
@@ -81,7 +80,12 @@ fun SearchScreen(navigate: (NavKey) -> Unit) {
   val voice = rememberVoiceSearch(onInterim = { query = it }, onFinal = { query = it; submit(it) })
   val enabled = submittedQuery.length >= MIN_QUERY_LENGTH
   val search = rememberQuery(container.movies.search(submittedQuery, lead), enabled = enabled)
-  val chart = rememberQuery(container.movies.trending(TrendingCategory.TV, lead), enabled = !enabled)
+  // Before a search the screen shows the feed's first chart, the one Home lists first.
+  val chartFeed = rememberQuery(container.movies.trendingFeed(), enabled = !enabled)
+  val chartList = chartFeed.data?.lists?.firstOrNull()
+  val chart = chartList?.let { rememberQuery(container.movies.trending(it.id, lead), enabled = !enabled) }
+  // Until the feed names its first chart, the feed's own loading and failure stand for the chart's.
+  val chartState = chart ?: chartFeed
   val items = search.data?.items.orEmpty()
   val isFetching = enabled && search.isLoading
   val showResults = enabled && !isFetching && !search.isError && items.isNotEmpty()
@@ -119,12 +123,14 @@ fun SearchScreen(navigate: (NavKey) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(13.dp),
       ) {
         if (!enabled) {
-          fullWidth("chartHeading") { Heading("Phim bộ xem nhiều tuần này", "Top 10 Netflix tại Việt Nam") }
-          if (chart.isLoading) items(CHART_SKELETON_COUNT) { SkeletonCard(width = cardWidth, height = cardWidth * 1.5f) }
-          if (chart.isError) {
-            fullWidth("chartError") { ErrorState(message = "Không thể tải bảng xếp hạng", onRetry = chart.retry) }
+          if (chartList != null) {
+            fullWidth("chartHeading") { Heading(chartList.title, chartList.description.ifEmpty { null }) }
           }
-          items(chart.data.orEmpty(), key = { "chart:${it.movie.id}" }, contentType = { "card" }) { entry ->
+          if (chartState.isLoading) items(CHART_SKELETON_COUNT) { SkeletonCard(width = cardWidth, height = cardWidth * 1.5f) }
+          if (chartState.isError) {
+            fullWidth("chartError") { ErrorState(message = "Không thể tải bảng xếp hạng", onRetry = chartState.retry) }
+          }
+          items(chart?.data.orEmpty(), key = { "chart:${it.movie.id}" }, contentType = { "card" }) { entry ->
             ResultCard(entry.movie, chartActions, focusMemory, "chart:${entry.movie.id}", cardWidth, chartRank = entry.rank)
           }
         } else {

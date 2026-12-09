@@ -6,7 +6,7 @@ An Android TV app for browsing and watching movies and series from Vietnamese ca
 
 ## What it does
 
-- Home shows the focused card's title, facts and synopsis over its backdrop. Below it are Continue Watching, the weekly Top 10 rows, recent updates and genre rows.
+- Home shows the focused card's title, facts and synopsis over its backdrop. Below it are Continue Watching, one row per Netflix chart in the trending feed, recent updates and genre rows.
 - The left rail opens Search, Home, Xem nhiều (Top 10), Phim lẻ, Phim bộ, TV Shows and Bộ lọc. Its last item switches the lead source.
 - The detail page's main button resumes an unfinished episode or plays the next one, based on saved progress.
 - The player has subtitles with adjustable font, colour, size and position, playback speed, an episode panel and a next-episode countdown.
@@ -22,7 +22,7 @@ An Android TV app for browsing and watching movies and series from Vietnamese ca
 
 The lead source answers first. If it lacks the endpoint, fails or returns nothing, the app tries the others in order. Search asks the lead source only. The chain is defined in [`MovieSource.kt`](app/src/main/kotlin/com/movieapp/tv/data/source/MovieSource.kt).
 
-The Top 10 rows read `trending.json` from [thedv91/movie-trending](https://github.com/thedv91/movie-trending), which is generated from Netflix's weekly Top 10 for Vietnam.
+The chart rows read `trending.json` from [thedv91/movie-trending](https://github.com/thedv91/movie-trending), which is generated from Netflix's Top 10 data: the weekly charts for Vietnam, the weekly global chart and the all-time most popular titles. The feed's `lists` array decides which charts the app shows and in what order, on Home, on the Xem nhiều page and in Search, so adding or removing a chart needs no app release.
 
 ## Build and run
 

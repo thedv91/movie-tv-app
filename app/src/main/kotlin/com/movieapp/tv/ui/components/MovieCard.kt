@@ -83,7 +83,7 @@ private val CornerChipStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeigh
 
 /**
  * Portrait card. At rest it draws only the artwork, the viewer's progress and, for a title in
- * the weekly chart, its [chartRank]; the year, score, title and facts are composed only
+ * a badge chart, its [chartRank]; the year, score, title and facts are composed only
  * while the card holds focus or fades them out after losing it, because laying out that text
  * dominates a card's cost on TV hardware. The rank stays at rest because the chart holds
  * twenty titles, so few cards on a screen carry one. The detail prefetch has its own gate, [PREFETCH_DWELL_MS].

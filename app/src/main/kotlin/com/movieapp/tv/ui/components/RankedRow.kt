@@ -31,8 +31,9 @@ private val RankStyle = TextStyle(fontSize = 104.sp, lineHeight = 88.sp, fontWei
 
 /**
  * A chart row: each card sits beside its chart position drawn as a large outlined numeral.
- * The numeral is the one text a card lays out at rest; a chart has ten entries, so the
- * cost stays within what [MovieCard] avoids for long rows.
+ * The numeral is the one text a card lays out at rest; the lazy row lays out only the cards
+ * on screen, so the cost stays within what [MovieCard] avoids for long rows however long the
+ * chart is.
  */
 @Composable
 fun RankedRow(

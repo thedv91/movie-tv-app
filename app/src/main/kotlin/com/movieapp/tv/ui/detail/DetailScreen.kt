@@ -64,7 +64,6 @@ import com.movieapp.tv.data.image.BACKDROP_IMAGE_WIDTH
 import com.movieapp.tv.data.image.sizedImageUrl
 import com.movieapp.tv.data.store.isFinished
 import com.movieapp.tv.data.trending.ChartPosition
-import com.movieapp.tv.ui.top.label
 import com.movieapp.tv.domain.Episode
 import com.movieapp.tv.domain.WatchProgress
 import com.movieapp.tv.domain.EpisodeServer
@@ -273,7 +272,7 @@ private fun HeroFacts(movie: Movie, chartPosition: ChartPosition?) {
   Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     if (chartPosition != null) {
       Text(
-        "#${chartPosition.rank} xem nhiều · ${chartPosition.category.label}",
+        "#${chartPosition.rank} xem nhiều · ${chartPosition.label}",
         color = AccentText,
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,

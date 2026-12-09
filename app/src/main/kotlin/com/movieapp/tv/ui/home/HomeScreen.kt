@@ -19,6 +19,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -34,7 +35,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.tv.material3.Text
 import com.movieapp.tv.LocalAppContainer
 import com.movieapp.tv.data.trending.RankedMovie
-import com.movieapp.tv.data.trending.TrendingCategory
+import com.movieapp.tv.data.trending.TrendingList
 import com.movieapp.tv.domain.SourceId
 import com.movieapp.tv.ui.common.CenteredBringIntoViewSpec
 import com.movieapp.tv.ui.common.FocusMemory
@@ -60,10 +61,8 @@ private val HOME_LIST_ROWS = listOf(
   "tv-shows" to "TV Shows",
 )
 
-private val TRENDING_ROWS = listOf(
-  TrendingCategory.TV to "Top 10 phim bộ tuần này",
-  TrendingCategory.FILMS to "Top 10 phim lẻ tuần này",
-)
+/** Heads the one placeholder row Home shows while the feed that lists the charts is loading or failed. */
+private const val CHARTS_PLACEHOLDER_TITLE = "Bảng xếp hạng"
 
 private val HOME_GENRE_SLUGS = listOf(
   "co-trang", "tinh-cam", "chinh-kich", "hanh-dong", "hai-huoc", "vien-tuong", "khoa-hoc", "kinh-dien", "kinh-di",
@@ -92,7 +91,10 @@ fun HomeScreen(navigate: (NavKey) -> Unit, rail: RailState) {
   val profileId by session.activeProfileId.collectAsState()
   val continueItems by container.continueWatching.items.collectAsState()
   val featured = rememberQuery(container.movies.featured(lead))
-  val trending = TRENDING_ROWS.associate { (category, _) -> category to rememberQuery(container.movies.trending(category, lead)) }
+  val chartFeed = rememberQuery(container.movies.trendingFeed())
+  val chartLists = chartFeed.data?.lists.orEmpty()
+  // The feed decides how many charts there are, so each row's query is keyed by its chart.
+  val trending = chartLists.associate { list -> list.id to key(list.id) { rememberQuery(container.movies.trending(list.id, lead)) } }
 
   // Fires on entering Home, on every return to the foreground, and when the profile or source changes.
   LifecycleResumeEffect(profileId, lead) {
@@ -153,7 +155,7 @@ fun HomeScreen(navigate: (NavKey) -> Unit, rail: RailState) {
   // while every row above the fold is still a skeleton there is none, so each row that
   // finishes loading asks again until a card holds focus and so has a key in focusMemory.
   val firstRowsSettled = continueItems != null && !featured.isLoading
-  val trendingRowsLoading = trending.values.count { it.isLoading }
+  val trendingRowsLoading = trending.values.count { it.isLoading } + (if (chartFeed.isLoading) 1 else 0)
   LaunchedEffect(firstRowsSettled, trendingRowsLoading) {
     if (firstRowsSettled && focusMemory.current == null && !rail.isInUse) content.requestFocusIfAttached()
   }
@@ -187,11 +189,28 @@ fun HomeScreen(navigate: (NavKey) -> Unit, rail: RailState) {
             )
           }
         }
-        TRENDING_ROWS.forEach { (category, title) ->
-          item(key = "trending:${category.name}", contentType = "ranked") {
-            TrendingRow(category, title, trending.getValue(category), actions, focusMemory, onDwell = { ranked ->
+        if (chartFeed.data == null) {
+          // Until the feed says which charts exist, one row holds their place and offers its retry.
+          item(key = "trending:placeholder", contentType = "ranked") {
+            RankedRow(
+              title = CHARTS_PLACEHOLDER_TITLE,
+              items = emptyList(),
+              isLoading = chartFeed.isLoading,
+              isError = chartFeed.isError,
+              onRetry = chartFeed.retry,
+              actions = actions,
+              onDwell = {},
+              focusMemory = focusMemory,
+              rowKey = "trending:placeholder",
+              leftExits = true,
+            )
+          }
+        }
+        chartLists.forEach { list ->
+          item(key = "trending:${list.id}", contentType = "ranked") {
+            TrendingRow(list, trending.getValue(list.id), actions, focusMemory, onDwell = { ranked ->
               cardActions.dwell(ranked.movie)
-              focusedHero.value = HeroItem(ranked.movie, "#${ranked.rank} · $title")
+              focusedHero.value = HeroItem(ranked.movie, "#${ranked.rank} · ${list.title}")
             })
           }
         }
@@ -251,10 +270,13 @@ private fun WarmHomeRows(lead: SourceId, ready: Boolean) {
         preloadCardImages(context, page.items, WARMED_IMAGES_PER_ROW)
       }
     }
-    TRENDING_ROWS.forEach { (category, _) ->
-      launch {
-        val ranked = tryOrNull { container.queryCache.get(container.movies.trending(category, lead)) } ?: return@launch
-        preloadCardImages(context, ranked.map { it.movie }, WARMED_IMAGES_PER_ROW)
+    launch {
+      val charts = tryOrNull { container.queryCache.get(container.movies.trendingFeed()) }?.lists.orEmpty()
+      charts.forEach { list ->
+        launch {
+          val ranked = tryOrNull { container.queryCache.get(container.movies.trending(list.id, lead)) } ?: return@launch
+          preloadCardImages(context, ranked.map { it.movie }, WARMED_IMAGES_PER_ROW)
+        }
       }
     }
   }
@@ -280,15 +302,14 @@ private fun ListRow(slug: String, title: String, lead: SourceId, actions: CardAc
 
 @Composable
 private fun TrendingRow(
-  category: TrendingCategory,
-  title: String,
+  list: TrendingList,
   query: QueryUi<List<RankedMovie>>,
   actions: CardActions,
   focusMemory: FocusMemory,
   onDwell: (RankedMovie) -> Unit,
 ) {
   RankedRow(
-    title = title,
+    title = list.title,
     items = query.data.orEmpty(),
     isLoading = query.isLoading,
     isError = query.isError,
@@ -296,7 +317,7 @@ private fun TrendingRow(
     actions = actions,
     onDwell = onDwell,
     focusMemory = focusMemory,
-    rowKey = "trending:${category.name}",
+    rowKey = "trending:${list.id}",
     leftExits = true,
   )
 }

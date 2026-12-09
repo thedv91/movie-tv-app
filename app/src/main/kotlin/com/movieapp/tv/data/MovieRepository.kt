@@ -14,7 +14,7 @@ import com.movieapp.tv.data.subtitle.parseSubtitleCues
 import com.movieapp.tv.data.trending.ChartPosition
 import com.movieapp.tv.data.trending.RankedMovie
 import com.movieapp.tv.data.trending.TRENDING_FEED_URL
-import com.movieapp.tv.data.trending.TrendingCategory
+import com.movieapp.tv.data.trending.TrendingFeed
 import com.movieapp.tv.data.trending.parseTrendingFeed
 import com.movieapp.tv.data.trending.positionsBySlug
 import com.movieapp.tv.data.trending.resolveOn
@@ -28,6 +28,8 @@ import com.movieapp.tv.domain.WatchProgress
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -37,6 +39,9 @@ private const val MINUTE_MS = 60_000L
 /** KKPhim caps `limit` at 64, so 100 results take two pages of 50. NguonC ignores `limit`. */
 private const val SEARCH_PAGE_SIZE = 50
 private val SEARCH_PAGES = listOf(1, 2)
+
+/** Detail requests the chart rows of one lead source run at once; see chartDetailPermits. */
+private const val CHART_DETAIL_CONCURRENCY = 8
 
 /** A Continue Watching entry: the title resolved on the source its progress was recorded on. */
 data class InProgressItem(val movie: Movie, val progress: WatchProgress)
@@ -75,23 +80,29 @@ class MovieRepository(
 
   fun movie(slug: String, lead: SourceId): Query<Movie> = movieQuery(slug, lead)
 
+  /** The charts the feed lists, in display order. Persisted, so Home lays out its chart rows on a cold start. */
+  fun trendingFeed(): Query<TrendingFeed> = trendingFeedQuery
+
   /**
-   * One category of Netflix's weekly Top 10 in Vietnam, in chart order. Each title opens on
-   * the first source in the chain that carries it and answers, so its card is pinned to that
-   * source. A title no source can serve is left out of the row; a row left with no title
-   * fails, so the screen offers a retry instead of hiding it.
+   * One chart of the feed, in chart order. Each title opens on the first source in the chain
+   * that carries it and answers, so its card is pinned to that source. A title no source can
+   * serve is left out of the row; a row left with no title, or a chart the feed no longer
+   * lists, fails, so the screen offers a retry instead of hiding it.
    */
-  fun trending(category: TrendingCategory, lead: SourceId): Query<List<RankedMovie>> =
-    // A disk entry written before ranks were stored no longer decodes, so the cache refetches it.
-    Query("trending:${category.name}:${lead.id}", 30 * MINUTE_MS, ListSerializer(RankedMovie.serializer())) {
+  fun trending(listId: String, lead: SourceId): Query<List<RankedMovie>> =
+    Query("trending:$listId:${lead.id}", 30 * MINUTE_MS, ListSerializer(RankedMovie.serializer())) {
       val chain = sources.ledBy(lead)
-      val entries = cache.get(trendingFeedQuery).items.filter { it.category == category }.sortedBy { it.rank }
+      val list = cache.get(trendingFeedQuery).lists.find { it.id == listId } ?: throw NoSuchElementException("No chart $listId in the feed")
+      val entries = list.items.sortedBy { it.rank }
       val ranked = coroutineScope {
         entries.map { entry ->
           // The row is persisted for cold starts and draws cards only; episode lists would bloat
           // the disk entry, and the detail screen loads its own copy.
-          async { entry.resolveOn(chain)?.let { RankedMovie(entry.rank, it.copy(episodes = null)) } }
+          async { chartDetailPermits.getValue(lead).withPermit { entry.resolveOn(chain) }?.let { RankedMovie(entry.rank, it.copy(episodes = null)) } }
         }.awaitAll().filterNotNull()
+          // Two seasons of one show resolve to one movie when a source keeps a single record for
+          // it; the row keeps the better place, since screens key cards by movie id.
+          .distinctBy { it.movie.id }
       }
       if (ranked.isEmpty()) throw NoSuchElementException("No trending title could be opened")
       ranked
@@ -144,8 +155,18 @@ class MovieRepository(
   suspend fun subtitleCues(url: String): List<SubtitleCue> =
     cache.get(Query("cues:$url", Long.MAX_VALUE) { parseSubtitleCues(http.getText(url)) })
 
-  /** Shared by both trending rows, so the feed is downloaded once. */
-  private val trendingFeedQuery = Query("trendingFeed", 30 * MINUTE_MS) { parseTrendingFeed(http.getText(TRENDING_FEED_URL)) }
+  /**
+   * Caps the detail requests the chart rows of one lead source make together. Home opens all
+   * charts at once, some forty titles long, and NguonC answers an HTML error page instead of
+   * JSON when it gets about twenty requests at a time, so an unbounded burst drops titles from
+   * the rows. The cache never cancels a fetch, so one cap shared by every lead would leave the
+   * rows of a newly picked source queued behind the previous source's requests.
+   */
+  private val chartDetailPermits = SourceId.entries.associateWith { Semaphore(CHART_DETAIL_CONCURRENCY) }
+
+  /** Shared by every chart row, so the feed is downloaded once. */
+  private val trendingFeedQuery =
+    Query("trendingFeed", 30 * MINUTE_MS, TrendingFeed.serializer()) { parseTrendingFeed(http.getText(TRENDING_FEED_URL)) }
 
   private val chartPositionsQuery =
     Query("chartPositions", 30 * MINUTE_MS, MapSerializer(String.serializer(), ChartPosition.serializer())) {
